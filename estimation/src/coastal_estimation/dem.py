@@ -150,6 +150,78 @@ def reconcile_elevation(
     return float(elevation_m) - offset
 
 
+def real_datum_reconciliation(
+    area_id: str,
+    tidal_datums: dict,
+    *,
+    mdt_m: float | None = None,
+    source_datum: str = "EGM2008 geoid (FABDEM native)",
+    target_datum: str = "MHHW",
+) -> DatumReconciliation:
+    """Build a REAL (non-provisional) datum reconciliation from tidal_datums.json.
+
+    This replaces the provisional 0.0-m placeholder path with the real per-area
+    geoid->MHHW offset computed from the open EOT20 ocean-tide model
+    (:mod:`coastal_estimation.tidal_datum`). The offset is::
+
+        geoid_to_mhhw_offset_m = MHHW_above_MSL + MDT   (MDT defaults to 0)
+
+    where ``MHHW_above_MSL`` is read from ``tidal_datums.json`` and ``MDT`` (mean
+    dynamic topography, i.e. MSL above the geoid) is the documented assumption
+    that MSL == geoid (MDT == 0), overridable via ``mdt_m``.
+
+    Parameters
+    ----------
+    area_id:
+        The coastal area id to look up.
+    tidal_datums:
+        The dict returned by
+        :func:`coastal_estimation.tidal_datum.load_tidal_datums`.
+    mdt_m:
+        Optional mean-dynamic-topography override (meters). ``None`` uses the
+        value recorded in the datums file (default 0.0).
+
+    Returns
+    -------
+    DatumReconciliation
+        With ``provisional=False`` and the real offset.
+
+    Raises
+    ------
+    ValueError
+        If no real MHHW value exists for the area (so a caller can surface a
+        "missing input" status per Req 6.8 rather than fabricate a datum). To
+        fall back to the clearly-labelled 0.0 placeholder instead, call
+        :func:`provisional_datum_reconciliation`.
+    """
+    # Imported lazily to keep the pure DEM rules independent of the tidal-datum
+    # loader (and so importing `dem` never requires tidal_datums.json to exist).
+    from .tidal_datum import geoid_to_mhhw_offset_m as _offset
+
+    offset = _offset(tidal_datums, area_id, mdt_m=mdt_m)
+    if offset is None:
+        raise ValueError(
+            f"No real MHHW tidal datum for area '{area_id}' in tidal_datums.json. "
+            "Run `python -m coastal_estimation.tidal_datum`, or use "
+            "provisional_datum_reconciliation() for a labelled placeholder."
+        )
+    rec = tidal_datums.get(area_id, {})
+    mdt_used = mdt_m if mdt_m is not None else float(rec.get("mdt_assumption_m", 0.0))
+    return DatumReconciliation(
+        source_datum=source_datum,
+        target_datum=target_datum,
+        geoid_to_mhhw_offset_m=float(offset),
+        provisional=False,
+        note=(
+            f"Real geoid->MHHW offset for area '{area_id}': "
+            f"MHHW-above-MSL from the EOT20 ocean-tide model "
+            f"(mhhw_above_msl_m={rec.get('mhhw_above_msl_m')}) + "
+            f"MDT assumption {mdt_used} m (MSL~=geoid). "
+            "See data/tidal_datums.json and docs/tidal-datum-source.md."
+        ),
+    )
+
+
 def provisional_datum_reconciliation(
     area_id: str,
     *,
@@ -159,12 +231,13 @@ def provisional_datum_reconciliation(
 ) -> DatumReconciliation:
     """Build a clearly-labelled PROVISIONAL datum reconciliation for an area.
 
-    We do not yet have a real per-area tidal-datum model (a VDatum-style
-    geoid<->MHHW grid for the Philippines), so the offset is an *injectable*
-    placeholder that defaults to ``0.0`` m. The returned record is marked
-    ``provisional=True`` with an explanatory note so the assumption is explicit
-    and never mistaken for an authoritative figure. Replace this with a real
-    tidal-datum lookup when one is wired in (a later task / data source).
+    NOTE: the real per-area offset is now available from the open EOT20
+    ocean-tide model via :func:`real_datum_reconciliation` (reading
+    ``data/tidal_datums.json``). This provisional helper is retained ONLY as a
+    clearly-labelled fallback (e.g. for tests, or an area with no computed
+    datum): the offset is an *injectable* placeholder that defaults to ``0.0``
+    m, and the record is marked ``provisional=True`` with an explanatory note so
+    it is never mistaken for an authoritative figure.
 
     Parameters
     ----------
@@ -180,9 +253,9 @@ def provisional_datum_reconciliation(
         provisional=True,
         note=(
             "PROVISIONAL placeholder geoid->MHHW offset for area "
-            f"'{area_id}'. Not an authoritative tidal datum: replace with a "
-            "real per-area tidal-datum model (e.g. a VDatum-equivalent "
-            "geoid<->MHHW conversion) before publishing results."
+            f"'{area_id}'. Not an authoritative tidal datum: prefer "
+            "real_datum_reconciliation() (real EOT20 MHHW from "
+            "data/tidal_datums.json) for published results."
         ),
     )
 
@@ -310,6 +383,7 @@ __all__ = [
     # datum reconciliation (9.1)
     "DatumReconciliation",
     "reconcile_elevation",
+    "real_datum_reconciliation",
     "provisional_datum_reconciliation",
     # provenance + gate
     "DemUsed",

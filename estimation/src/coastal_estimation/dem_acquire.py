@@ -517,15 +517,20 @@ def write_notices(results: dict[str, AreaDemResult]) -> Path:
                  "(`dem_provenance`) and a machine-readable acquisition report "
                  "is written to `estimation/dem_cache/dem_acquisition_report.json`.")
     lines.append("")
-    lines.append("### Vertical datum note (provisional)")
+    lines.append("### Vertical datum note (MHHW from EOT20)")
     lines.append("")
     lines.append(
         "DEM elevations (EGM2008 geoid) and the Year_Water_Level (MHHW tidal "
         "datum) are reconciled to a common vertical datum before comparison "
         "(see `coastal_estimation.dem.reconcile_elevation`). The per-area "
-        "geoid->MHHW offset is currently a clearly-labelled PROVISIONAL "
-        "placeholder (default 0.0 m), to be replaced by a real tidal-datum "
-        "model before publication."
+        "geoid->MHHW offset is now a **real** value: MHHW-above-MSL computed "
+        "from the open **EOT20** ocean-tide model (SEANOE doi:10.17882/79489, "
+        "CC-BY-4.0) via pyTMD, plus a mean-dynamic-topography (MDT) term that "
+        "defaults to 0 m under the documented assumption MSL == geoid (true MDT "
+        "near the Philippines is a few tens of cm — a documented limitation). "
+        "Values, method, and the assumption are recorded in "
+        "`data/tidal_datums.json` and `docs/tidal-datum-source.md`; the "
+        "provisional 0.0 m placeholder is retained only as a labelled fallback."
     )
     lines.append("")
 

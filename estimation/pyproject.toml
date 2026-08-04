@@ -32,6 +32,16 @@ dem = [
     "fabdem>=0.2",       # downloads + clips FABDEM tiles by bounding box
     "geopandas>=0.14",   # tile-index geometry for the coverage check
 ]
+# Tidal-datum tools (real MHHW from the open EOT20 model via pyTMD). Install
+# with:  pip install -e ".[tidal]"  and download the EOT20 grids (see
+# docs/tidal-datum-source.md). Kept optional + imported lazily so the pure
+# estimation core and the tidal_datums.json loader do not require pyTMD.
+tidal = [
+    "pyTMD>=3.0",        # tidal prediction from harmonic constituents
+    "h5py>=3.0",         # read EOT20 NetCDF4/HDF5 constituent grids
+    "netCDF4>=1.6",      # NetCDF backend
+    "dask>=2023.1",      # chunked extrapolation backend used by pyTMD
+]
 
 [project.scripts]
 # Entry point for the offline batch build (implemented in a later task).
@@ -42,6 +52,8 @@ coastal-acquire-dem = "coastal_estimation.dem_acquire:main"
 coastal-observations = "coastal_estimation.observed_pipeline:main"
 # Build projections.json from IPCC AR6 regional relative sea-level projections.
 coastal-projections = "coastal_estimation.projections:main"
+# Build tidal_datums.json: real per-area MHHW from the open EOT20 tide model.
+coastal-tidal-datums = "coastal_estimation.tidal_datum:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -46,6 +46,15 @@ estimation/**/dem_cache/
 *.hgt
 *.zip
 
+# Open EOT20 ocean-tide-model grids (~2 GB of NetCDF constituent files) used by
+# coastal_estimation.tidal_datum to compute real per-area MHHW. Never commit
+# these - re-download from the SEANOE DOI (10.17882/79489); see
+# docs/tidal-datum-source.md. The computed result (data/tidal_datums.json) IS
+# committed; only the raw model grids are ignored.
+estimation/tide_cache/
+estimation/**/tide_cache/
+*.nc
+
 # Cached external API responses (UHSLC / PSMSL) kept out of version control.
 # The observed-sea-level pipeline (Task 10) writes raw ERDDAP CSV responses to
 # estimation/cache/uhslc/ and the PSMSL station catalogue to
