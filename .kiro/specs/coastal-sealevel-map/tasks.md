@@ -129,13 +129,13 @@ Conventions:
     - _Requirements: 12.2, 12.3_
 
 - [ ] 10. Observed sea level pipeline (UHSLC + PSMSL)
-  - [ ] 10.1 Implement the UHSLC ERDDAP fetcher with caching
+  - [x] 10.1 Implement the UHSLC ERDDAP fetcher with caching
     - Fetch 2021–2026 relative sea level for each area's associated station via the UHSLC ERDDAP API and cache raw responses to disk for offline reproducibility.
     - _Requirements: 8.2, 8.4_
-  - [ ] 10.2 Implement PSMSL cross-reference, flagging, and `observations.json` emission
+  - [x] 10.2 Implement PSMSL cross-reference, flagging, and `observations.json` emission
     - Cross-reference UHSLC against PSMSL for consistency, apply regional-proxy/satellite-fallback flags with `reduced_accuracy`, compute `ObservedSeaLevelChange` via `observed_change`, set `unavailable` when data is missing, and write `observations.json`.
     - _Requirements: 8.4, 8.5, 8.7, 8.8_
-  - [ ]* 10.3 Write integration tests for the observed pipeline
+  - [x]* 10.3 Write integration tests for the observed pipeline
     - Fetch and parse 1–2 representative stations; sanity-check the PSMSL cross-reference. External-service behavior, so example-based (not property) tests.
     - _Requirements: 8.4_
 

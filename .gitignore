@@ -44,7 +44,12 @@ estimation/**/dem_cache/
 *.zip
 
 # Cached external API responses (UHSLC / PSMSL) kept out of version control.
+# The observed-sea-level pipeline (Task 10) writes raw ERDDAP CSV responses to
+# estimation/cache/uhslc/ and the PSMSL station catalogue to
+# estimation/cache/psmsl/ so builds are reproducible without re-downloading.
 estimation/cache/
+estimation/cache/uhslc/
+estimation/cache/psmsl/
 estimation/**/cache/
 
 # ---------------------------------------------------------------------------

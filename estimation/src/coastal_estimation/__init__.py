@@ -25,6 +25,13 @@ still stubs and are implemented by later tasks in the plan.
 
 from .inundation import bathtub_area, estimate_inundation, round1
 from .observed import observed_change
+from .observed_fetch import (
+    ObservedFetchError,
+    fetch_psmsl_catalog,
+    fetch_station_levels,
+    psmsl_crossref,
+)
+from .observed_pipeline import build_observations, write_observations
 from .registry import load_areas, load_scenarios
 from .uncertainty import compute_uncertainty
 from .water_level import compute_year_water_level, map_water_level_offset_m
@@ -39,6 +46,12 @@ __all__ = [
     "round1",
     "compute_uncertainty",
     "observed_change",
+    "ObservedFetchError",
+    "fetch_station_levels",
+    "fetch_psmsl_catalog",
+    "psmsl_crossref",
+    "build_observations",
+    "write_observations",
     "load_areas",
     "load_scenarios",
     "__version__",

@@ -1,0 +1,262 @@
+{
+  "davao-city": {
+    "area_id": "davao-city",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": -34.7881366821066,
+    "rate_mm_per_yr": -6.95762733642132,
+    "source_type": "local",
+    "observation_source": "UHSLC Davao (#372), fast-delivery daily [local gauge]; cross-referenced PSMSL DAVAO, DAVAO GULF (#537, 8.5 km)",
+    "reduced_accuracy": false,
+    "status": "ok"
+  },
+  "digos-city": {
+    "area_id": "digos-city",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": -34.7881366821066,
+    "rate_mm_per_yr": -6.95762733642132,
+    "source_type": "regional_proxy",
+    "observation_source": "UHSLC Davao (#372), fast-delivery daily [regional proxy]; cross-referenced PSMSL DAVAO, DAVAO GULF (#537, 8.5 km)",
+    "reduced_accuracy": true,
+    "status": "ok"
+  },
+  "panabo-city": {
+    "area_id": "panabo-city",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": -34.7881366821066,
+    "rate_mm_per_yr": -6.95762733642132,
+    "source_type": "regional_proxy",
+    "observation_source": "UHSLC Davao (#372), fast-delivery daily [regional proxy]; cross-referenced PSMSL DAVAO, DAVAO GULF (#537, 8.5 km)",
+    "reduced_accuracy": true,
+    "status": "ok"
+  },
+  "tagum-city": {
+    "area_id": "tagum-city",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": -34.7881366821066,
+    "rate_mm_per_yr": -6.95762733642132,
+    "source_type": "regional_proxy",
+    "observation_source": "UHSLC Davao (#372), fast-delivery daily [regional proxy]; cross-referenced PSMSL DAVAO, DAVAO GULF (#537, 8.5 km)",
+    "reduced_accuracy": true,
+    "status": "ok"
+  },
+  "island-garden-city-of-samal": {
+    "area_id": "island-garden-city-of-samal",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": -34.7881366821066,
+    "rate_mm_per_yr": -6.95762733642132,
+    "source_type": "regional_proxy",
+    "observation_source": "UHSLC Davao (#372), fast-delivery daily [regional proxy]; cross-referenced PSMSL DAVAO, DAVAO GULF (#537, 8.5 km)",
+    "reduced_accuracy": true,
+    "status": "ok"
+  },
+  "mati-city": {
+    "area_id": "mati-city",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": -34.7881366821066,
+    "rate_mm_per_yr": -6.95762733642132,
+    "source_type": "regional_proxy",
+    "observation_source": "UHSLC Davao (#372), fast-delivery daily [regional proxy]; cross-referenced PSMSL DAVAO, DAVAO GULF (#537, 8.5 km)",
+    "reduced_accuracy": true,
+    "status": "ok"
+  },
+  "malita": {
+    "area_id": "malita",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": -34.7881366821066,
+    "rate_mm_per_yr": -6.95762733642132,
+    "source_type": "regional_proxy",
+    "observation_source": "UHSLC Davao (#372), fast-delivery daily [regional proxy]; cross-referenced PSMSL DAVAO, DAVAO GULF (#537, 8.5 km)",
+    "reduced_accuracy": true,
+    "status": "ok"
+  },
+  "manila": {
+    "area_id": "manila",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": -127.37337322441181,
+    "rate_mm_per_yr": -25.474674644882363,
+    "source_type": "local",
+    "observation_source": "UHSLC Manila (#370), fast-delivery daily [local gauge]; cross-referenced PSMSL MANILA, S. HARBOR (#145, 0.5 km)",
+    "reduced_accuracy": false,
+    "status": "ok"
+  },
+  "san-fernando-city-la-union": {
+    "area_id": "san-fernando-city-la-union",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": 0.0,
+    "rate_mm_per_yr": 0.0,
+    "source_type": "local",
+    "observation_source": "No UHSLC tide gauge exists for San Fernando (La Union) with 2021-2026 data.",
+    "reduced_accuracy": false,
+    "status": "unavailable"
+  },
+  "currimao": {
+    "area_id": "currimao",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": -175.83203055710487,
+    "rate_mm_per_yr": -35.166406111420976,
+    "source_type": "local",
+    "observation_source": "UHSLC Currimao (#654), fast-delivery daily [local gauge]; cross-referenced PSMSL CURRIMAO ILOCOS NORTE (#2173, 0.8 km)",
+    "reduced_accuracy": false,
+    "status": "ok"
+  },
+  "legazpi-city": {
+    "area_id": "legazpi-city",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": 2.330517539542143,
+    "rate_mm_per_yr": 0.4661035079084286,
+    "source_type": "local",
+    "observation_source": "UHSLC Legaspi (#371), fast-delivery daily [local gauge]; cross-referenced PSMSL LEGASPI, ALBAY (#522, 0.9 km)",
+    "reduced_accuracy": false,
+    "status": "ok"
+  },
+  "puerto-princesa-city": {
+    "area_id": "puerto-princesa-city",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": 0.0,
+    "rate_mm_per_yr": 0.0,
+    "source_type": "satellite_fallback",
+    "observation_source": "Satellite-altimetry fallback is out of scope for v1; UHSLC Puerto Princesa (#380) is research-quality only with no 2021-2026 data.",
+    "reduced_accuracy": true,
+    "status": "unavailable"
+  },
+  "cebu-city": {
+    "area_id": "cebu-city",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": 0.0,
+    "rate_mm_per_yr": 0.0,
+    "source_type": "local",
+    "observation_source": "UHSLC Cebu (#379) is research-quality only; no 2021-2026 fast-delivery data is available.",
+    "reduced_accuracy": false,
+    "status": "unavailable"
+  },
+  "tacloban-city": {
+    "area_id": "tacloban-city",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": 2.330517539542143,
+    "rate_mm_per_yr": 0.4661035079084286,
+    "source_type": "regional_proxy",
+    "observation_source": "UHSLC Legaspi (#371), fast-delivery daily [regional proxy]; cross-referenced PSMSL LEGASPI, ALBAY (#522, 0.9 km)",
+    "reduced_accuracy": true,
+    "status": "ok"
+  },
+  "iloilo-city": {
+    "area_id": "iloilo-city",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": 0.0,
+    "rate_mm_per_yr": 0.0,
+    "source_type": "local",
+    "observation_source": "No UHSLC tide gauge exists for Iloilo with 2021-2026 data.",
+    "reduced_accuracy": false,
+    "status": "unavailable"
+  },
+  "dumaguete-city": {
+    "area_id": "dumaguete-city",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": 0.0,
+    "rate_mm_per_yr": 0.0,
+    "source_type": "regional_proxy",
+    "observation_source": "The nearest proxy gauge, Cebu (#379), has no 2021-2026 data.",
+    "reduced_accuracy": true,
+    "status": "unavailable"
+  },
+  "zamboanga-city": {
+    "area_id": "zamboanga-city",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": 0.0,
+    "rate_mm_per_yr": 0.0,
+    "source_type": "local",
+    "observation_source": "No UHSLC tide gauge exists for Zamboanga with 2021-2026 data.",
+    "reduced_accuracy": false,
+    "status": "unavailable"
+  },
+  "general-santos-city": {
+    "area_id": "general-santos-city",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": -34.7881366821066,
+    "rate_mm_per_yr": -6.95762733642132,
+    "source_type": "regional_proxy",
+    "observation_source": "UHSLC Davao (#372), fast-delivery daily [regional proxy]; cross-referenced PSMSL DAVAO, DAVAO GULF (#537, 8.5 km)",
+    "reduced_accuracy": true,
+    "status": "ok"
+  },
+  "surigao-city": {
+    "area_id": "surigao-city",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": 0.0,
+    "rate_mm_per_yr": 0.0,
+    "source_type": "satellite_fallback",
+    "observation_source": "Satellite-altimetry fallback is out of scope for v1; no nearby UHSLC gauge has 2021-2026 data.",
+    "reduced_accuracy": true,
+    "status": "unavailable"
+  },
+  "jolo": {
+    "area_id": "jolo",
+    "reference_period": {
+      "start_year": 2021,
+      "end_year": 2026
+    },
+    "change_mm": 0.0,
+    "rate_mm_per_yr": 0.0,
+    "source_type": "local",
+    "observation_source": "UHSLC Jolo (#373) is research-quality only; no 2021-2026 fast-delivery data is available.",
+    "reduced_accuracy": false,
+    "status": "unavailable"
+  }
+}

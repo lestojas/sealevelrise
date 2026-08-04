@@ -40,6 +40,9 @@ where = ["src"]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 addopts = "-ra"
+markers = [
+    "network: tests that reach the live UHSLC/PSMSL services (skipped when offline).",
+]
 
 # ---------------------------------------------------------------------------
 # Hypothesis is configured via a profile registered in tests/conftest.py.
