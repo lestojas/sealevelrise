@@ -13,8 +13,12 @@ consumes:
 * the connected land area is monotonic non-decreasing across the projection
   years (2030 <= 2040 <= 2050) within each scenario for each area (equality
   allowed), following from the non-decreasing real AR6 RSLR and the monotone
-  area function, and
-* a matching five-year LandAreaSeries is assembled for every area/scenario.
+  area function,
+* the HEADLINE ``newly_inundated_km2`` delta (increase over the present-day
+  baseline) is 0 for the observed years, non-negative and non-decreasing across
+  the projection years, and equals ``value_km2 - baseline`` on a spot check, and
+* a matching five-year LandAreaSeries (with its ``baseline_km2`` reference and
+  per-point ``newly_inundated_km2``) is assembled for every area/scenario.
 
 The core build runs FULLY OFFLINE from the cached FABDEM clips, so the test
 disables clip re-acquisition (``reacquire_missing_clips=False``) - it never
@@ -117,6 +121,68 @@ def test_projection_years_monotonic_non_decreasing(result):
                 assert earlier <= later + 1e-9, (
                     f"{area_id}/{scenario_id}: {earlier} -> {later} decreased"
                 )
+
+
+def test_newly_inundated_zero_for_observed_years(result):
+    # The observed years (2021, 2026) ARE the present-day baseline, so nothing
+    # is "newly" inundated relative to it: the headline delta is exactly 0.0
+    # and its uncertainty collapses to 0.0/0.0.
+    for area_id, by_scenario in result.estimates.items():
+        for scenario_id in SCENARIO_IDS:
+            for year_str in ("2021", "2026"):
+                rec = by_scenario[scenario_id][year_str]
+                assert rec["newly_inundated_km2"] == 0.0
+                assert rec["newly_inundated_uncertainty"] == {
+                    "low_km2": 0.0,
+                    "high_km2": 0.0,
+                }
+                # The baseline reference equals the observed connected value.
+                assert rec["baseline_km2"] == rec["value_km2"]
+
+
+def test_newly_inundated_non_negative_and_non_decreasing(result):
+    # A rising sea cannot un-flood land: the newly-inundated delta is
+    # non-negative (tiny negative rounding noise is clamped to 0.0 by the
+    # build) and non-decreasing across the projection years within a scenario.
+    years = [str(y) for y in PROJECTION_YEARS]
+    for area_id, by_scenario in result.estimates.items():
+        for scenario_id in SCENARIO_IDS:
+            by_year = by_scenario[scenario_id]
+            newly = [by_year[y]["newly_inundated_km2"] for y in years]
+            for v in newly:
+                assert v >= 0.0, f"{area_id}/{scenario_id}: negative delta {v}"
+            for earlier, later in zip(newly, newly[1:]):
+                assert earlier <= later + 1e-9, (
+                    f"{area_id}/{scenario_id}: newly {earlier} -> {later} decreased"
+                )
+
+
+def test_newly_inundated_matches_value_minus_baseline(result):
+    # Spot check: newly_inundated_km2(year) == round1(value_km2 - baseline),
+    # and the baseline equals the present-day (observed-year) connected value.
+    from coastal_estimation.inundation import round1
+
+    for area_id in ("manila", "davao-city"):
+        for scenario_id in SCENARIO_IDS:
+            baseline = result.estimates[area_id][scenario_id]["2021"]["value_km2"]
+            for year_str in ("2030", "2040", "2050"):
+                rec = result.estimates[area_id][scenario_id][year_str]
+                assert rec["baseline_km2"] == baseline
+                assert rec["newly_inundated_km2"] == round1(
+                    rec["value_km2"] - baseline
+                )
+
+
+def test_series_carry_newly_inundated_and_baseline(result):
+    # Every series exposes a "today" baseline reference and each point mirrors
+    # the estimate record's newly-inundated delta.
+    for area_id, by_scenario in result.series.items():
+        for scenario_id, series_dict in by_scenario.items():
+            baseline = result.estimates[area_id][scenario_id]["2021"]["value_km2"]
+            assert series_dict["baseline_km2"] == baseline
+            for p in series_dict["points"]:
+                rec = result.estimates[area_id][scenario_id][str(p["year"])]
+                assert p["newly_inundated_km2"] == rec["newly_inundated_km2"]
 
 
 def test_observed_years_are_scenario_independent(result):

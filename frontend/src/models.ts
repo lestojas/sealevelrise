@@ -153,6 +153,21 @@ export interface InundationEstimate {
   method: Connectivity;
   bathtub_km2: number | null;
   missing_input: string | null;
+  /**
+   * HEADLINE METRIC: newly-inundated land relative to the present-day baseline
+   * (`value_km2 - baseline_km2`). 0 for the observed years (they ARE the
+   * baseline). Optional/nullable so records written before this refinement
+   * still parse.
+   */
+  newly_inundated_km2?: number | null;
+  /**
+   * Low/high bounds on the newly-inundated delta, driven by the PROJECTION
+   * confidence interval only (the DEM error is common-mode and cancels in the
+   * difference). Collapses to the point value when `projection_ci` is 0.
+   */
+  newly_inundated_uncertainty?: Uncertainty | null;
+  /** The present-day connected inundation used as the baseline ("today"). */
+  baseline_km2?: number | null;
   inputs: EstimateInputs;
 }
 
@@ -164,12 +179,18 @@ export interface SeriesPoint {
   kind: YearKind;
   value_km2: number;
   uncertainty: Uncertainty;
+  /** Headline delta vs the present-day baseline (0 for observed years). */
+  newly_inundated_km2?: number | null;
+  /** Delta uncertainty, from the projection CI only. */
+  newly_inundated_uncertainty?: Uncertainty | null;
 }
 
 export interface LandAreaSeries {
   area_id: string;
   scenario_id: string;
   points: SeriesPoint[];
+  /** The present-day connected inundation baseline ("today") for the series. */
+  baseline_km2?: number | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -209,6 +230,16 @@ function isNum(x: unknown): x is number {
 
 function isStr(x: unknown): x is string {
   return typeof x === "string";
+}
+
+/** Optional numeric field: absent (`undefined`), `null`, or a finite number. */
+function isOptionalNumber(x: unknown): x is number | null | undefined {
+  return x === undefined || x === null || isNum(x);
+}
+
+/** Optional uncertainty field: absent (`undefined`), `null`, or an Uncertainty. */
+function isOptionalUncertainty(x: unknown): x is Uncertainty | null | undefined {
+  return x === undefined || x === null || isUncertainty(x);
 }
 
 const ESTIMATE_STATUSES: readonly EstimateStatus[] = [
@@ -335,6 +366,11 @@ export function isInundationEstimate(x: unknown): x is InundationEstimate {
     (x.missing_input === null || isStr(x.missing_input)) &&
     isEstimateInputs(x.inputs);
   if (!baseOk) return false;
+  // Optional headline-delta fields: validate only when present (they are
+  // absent/null on older records and on missing_input records).
+  if (!isOptionalNumber(x.newly_inundated_km2)) return false;
+  if (!isOptionalUncertainty(x.newly_inundated_uncertainty)) return false;
+  if (!isOptionalNumber(x.baseline_km2)) return false;
   // Status-specific rule: a `missing_input` record must name the input.
   if (x.status === "missing_input" && !isStr(x.missing_input)) return false;
   return true;

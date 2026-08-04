@@ -11,8 +11,10 @@ script `coastal-build`).
 For **every** coastal area (20) × analysis year (2021, 2026, 2030, 2040, 2050) ×
 scenario (low, intermediate, high) = **300 records**, the build computes a
 hydrologically-connected `InundationEstimate` (in km², one decimal), a bathtub
-baseline for comparison, and an uncertainty range. It writes two files into the
-shared `data/` directory:
+baseline for comparison, an uncertainty range, and — the **headline result** —
+the **newly-inundated land relative to the present-day baseline** (see
+[Headline metric](#headline-metric-newly-inundated-land) below). It writes two
+files into the shared `data/` directory:
 
 - **`data/estimates.json`** — keyed `area_id → scenario_id → year →
   InundationEstimate`, each with its full reproducibility `inputs` record and a
@@ -81,6 +83,60 @@ from identical inputs for comparison (`bathtub_km2`). Uncertainty perturbs the
 threshold by `DEM_RMSE + projection_CI` and re-runs the monotone connected
 estimate, giving `low ≤ value ≤ high`.
 
+## Headline metric: newly-inundated land
+
+The research question is **"how much land does the rising sea newly cover?"**
+The absolute connected `value_km2` counts *all* the permanently-submerged area
+inside the map window — which includes the open sea (Manila Bay, Davao Gulf, …)
+— so on its own it is large and confusing. The number that actually answers the
+question is the **increase over the present-day baseline**, computed per
+area/scenario/year and stored as `newly_inundated_km2`:
+
+```
+newly_inundated_km2 = connected_inundation(year)
+                      − connected_inundation(present_baseline)
+```
+
+where `present_baseline` is the **present-day MHHW inundation** for the area —
+the observed-year value with `sea_level_component = 0.0`. The build writes this
+present-day figure to `baseline_km2` (on each estimate record and, once, on each
+`LandAreaSeries`) so the frontend can show **"today"** for context. The frontend
+headlines the delta; the absolute `value_km2` and `bathtub_km2` are kept for
+transparency.
+
+Key rules:
+
+- **Observed years (2021, 2026)** ARE the baseline, so `newly_inundated_km2 = 0.0`
+  by definition (and their `baseline_km2` is their own connected value).
+- The delta is rounded to one decimal. Tiny **negative rounding noise** (within
+  ±0.05 km², one rounding step of zero) is snapped to `0.0` — a rising sea
+  cannot un-flood land. A **genuinely negative** delta is *kept* (not hidden) and
+  logged as a warning, so a real anomaly surfaces rather than being masked.
+
+### Delta uncertainty (`newly_inundated_uncertainty`)
+
+The absolute value's uncertainty is dominated by the DEM vertical error
+(~1.5 m RMSE), which over a flat delta floods or drains an enormous area (see
+below). But that DEM error is **common-mode** between the year and the baseline:
+both are computed from the *same* DEM, so it **largely cancels in the
+difference**. We therefore compute the delta's `low`/`high` by perturbing **only
+the projection** by its confidence interval (the AR6 `projection_ci`) and
+differencing against the fixed present-day baseline — we deliberately do **not**
+apply the DEM RMSE to the delta:
+
+```
+newly_low  = connected(year, WL − projection_ci) − connected(baseline)
+newly_high = connected(year, WL + projection_ci) − connected(baseline)
+```
+
+**Known limitation.** The NASA passthru endpoint used to build
+`projections.json` currently returns only the AR6 **median**, so
+`projection_ci = 0` and the delta uncertainty **collapses to the point value**
+(`low == value == high`). This is acceptable for now: the near-term projection
+spread is small, and the endpoint currently serves only the median. If it starts
+returning the 17th/83rd percentiles, running `coastal-build --fetch-projection-ci`
+will populate a real delta range automatically.
+
 ## Observed-year modeling choice (2021 & 2026 = present-day MHHW)
 
 The observed-year maps represent **present-day mean-higher-high-water (MHHW)
@@ -136,15 +192,28 @@ build is written so that, should the endpoint start serving `height_17` /
 
 ## Representative results (intermediate scenario)
 
+Absolute connected inundation (km², includes the open sea in the map window):
+
 | Area | 2021 (base) | 2026 | 2030 | 2040 | 2050 |
 |---|---|---|---|---|---|
 | **Manila** | 840.7 | 840.7 | 842.4 | 843.1 | 844.2 |
 | **Davao City** | 852.7 | 852.7 | 852.7 | 852.7 | 852.7 |
 
-Manila's **increase over the present-day baseline** (intermediate) is ~+1.7 km²
-by 2030, ~+2.4 km² by 2040, and ~+3.5 km² by 2050 (high scenario: ~+3.9 km² by
-2050). Davao City is essentially flat because its coastline is steep, so a
-couple of decimetres of rise floods no measurable new area at 30 m.
+**Headline — newly-inundated land vs the present-day baseline** (km², the answer
+to the research question). `baseline_km2` is the present-day connected figure the
+delta is measured against:
+
+| Area | baseline | 2021 | 2026 | 2030 | 2040 | 2050 |
+|---|---|---|---|---|---|---|
+| **Manila** | 840.7 | +0.0 | +0.0 | **+1.7** | **+2.4** | **+3.5** |
+| **Davao City** | 852.7 | +0.0 | +0.0 | +0.0 | +0.0 | +0.0 |
+
+Manila's increase over the present-day baseline (intermediate) is **+1.7 km² by
+2030, +2.4 km² by 2040, and +3.5 km² by 2050** (low scenario: +3.4 km²; high
+scenario: +3.9 km² by 2050). Davao City is essentially flat (+0.0 across every
+year/scenario) because its coastline is steep, so a couple of decimetres of rise
+floods no measurable new area at 30 m — and the observed years are +0.0
+everywhere by definition (they ARE the baseline).
 
 **Connected vs. bathtub (Manila, 2050, intermediate):** connected ≈ 844.2 km²
 vs. bathtub ≈ 846.0 km² — the connectivity refinement removes ~1.8 km² of

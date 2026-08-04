@@ -423,7 +423,31 @@ class EstimateInputs:
 
 @dataclass
 class InundationEstimate:
-    """One inundation estimate for an area/year/scenario (Req 5, 6)."""
+    """One inundation estimate for an area/year/scenario (Req 5, 6).
+
+    HEADLINE METRIC — ``newly_inundated_km2``
+    ----------------------------------------
+    The research question is "how much land does the rising sea newly cover?",
+    so the value we headline is the **increase over the present-day baseline**,
+    not the absolute (open-sea-inclusive) figure:
+
+        newly_inundated_km2 = value_km2(year) - baseline_km2
+
+    where ``baseline_km2`` is the present-day connected MHHW inundation for the
+    area (the observed-year value, sea-level component = 0). By definition the
+    observed years (2021, 2026) ARE the baseline, so their
+    ``newly_inundated_km2`` is 0.0.
+
+    The absolute ``value_km2`` and ``bathtub_km2`` are kept for transparency.
+    All three new fields are optional/nullable so older records still parse:
+
+    * ``newly_inundated_km2`` — the headline delta (km^2, one decimal).
+    * ``newly_inundated_uncertainty`` — low/high bounds on that delta, driven by
+      the PROJECTION confidence interval only (the DEM error is common-mode
+      between the year and the baseline and largely cancels in the difference).
+    * ``baseline_km2`` — the present-day connected inundation used as the
+      baseline, so the frontend can show "today" for context.
+    """
 
     area_id: str
     year: int
@@ -435,6 +459,11 @@ class InundationEstimate:
     inputs: EstimateInputs
     bathtub_km2: Optional[float] = None
     missing_input: Optional[str] = None
+    # Headline "newly-inundated relative to present-day baseline" fields.
+    # Optional/nullable so records written before this refinement still parse.
+    newly_inundated_km2: Optional[float] = None
+    newly_inundated_uncertainty: Optional[Uncertainty] = None
+    baseline_km2: Optional[float] = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -447,11 +476,21 @@ class InundationEstimate:
             "method": self.method,
             "bathtub_km2": self.bathtub_km2,
             "missing_input": self.missing_input,
+            # Headline delta + its context (kept alongside the absolute value).
+            "newly_inundated_km2": self.newly_inundated_km2,
+            "newly_inundated_uncertainty": (
+                None
+                if self.newly_inundated_uncertainty is None
+                else self.newly_inundated_uncertainty.to_dict()
+            ),
+            "baseline_km2": self.baseline_km2,
             "inputs": self.inputs.to_dict(),
         }
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "InundationEstimate":
+        # newly_inundated_uncertainty is optional; only rebuild it when present.
+        nu = d.get("newly_inundated_uncertainty")
         return cls(
             area_id=d["area_id"],
             year=int(d["year"]),
@@ -462,6 +501,12 @@ class InundationEstimate:
             method=d["method"],
             bathtub_km2=(None if d.get("bathtub_km2") is None else float(d["bathtub_km2"])),
             missing_input=d.get("missing_input"),
+            newly_inundated_km2=(
+                None if d.get("newly_inundated_km2") is None
+                else float(d["newly_inundated_km2"])
+            ),
+            newly_inundated_uncertainty=(None if nu is None else Uncertainty.from_dict(nu)),
+            baseline_km2=(None if d.get("baseline_km2") is None else float(d["baseline_km2"])),
             inputs=EstimateInputs.from_dict(d["inputs"]),
         )
 
@@ -471,12 +516,21 @@ class InundationEstimate:
 # ---------------------------------------------------------------------------
 @dataclass
 class SeriesPoint:
-    """One point in the five-year land-area series."""
+    """One point in the five-year land-area series.
+
+    Carries both the absolute ``value_km2`` (for transparency) and the headline
+    ``newly_inundated_km2`` (the increase over the present-day baseline, which
+    the frontend charts as the answer to the research question). The delta's
+    uncertainty (``newly_inundated_uncertainty``) is driven by the projection CI
+    only. Both new fields are optional/nullable so older series still parse.
+    """
 
     year: int
     kind: YearKind
     value_km2: float
     uncertainty: Uncertainty
+    newly_inundated_km2: Optional[float] = None
+    newly_inundated_uncertainty: Optional[Uncertainty] = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -484,30 +538,50 @@ class SeriesPoint:
             "kind": self.kind,
             "value_km2": self.value_km2,
             "uncertainty": self.uncertainty.to_dict(),
+            "newly_inundated_km2": self.newly_inundated_km2,
+            "newly_inundated_uncertainty": (
+                None
+                if self.newly_inundated_uncertainty is None
+                else self.newly_inundated_uncertainty.to_dict()
+            ),
         }
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "SeriesPoint":
+        nu = d.get("newly_inundated_uncertainty")
         return cls(
             year=int(d["year"]),
             kind=d["kind"],
             value_km2=float(d["value_km2"]),
             uncertainty=Uncertainty.from_dict(d["uncertainty"]),
+            newly_inundated_km2=(
+                None if d.get("newly_inundated_km2") is None
+                else float(d["newly_inundated_km2"])
+            ),
+            newly_inundated_uncertainty=(None if nu is None else Uncertainty.from_dict(nu)),
         )
 
 
 @dataclass
 class LandAreaSeries:
-    """The five-year estimate series for one area/scenario (Req 5.3-5.5)."""
+    """The five-year estimate series for one area/scenario (Req 5.3-5.5).
+
+    ``baseline_km2`` is the present-day connected inundation (the observed-year
+    value) that every point's ``newly_inundated_km2`` is measured against, so
+    the frontend can display "today" for context. Optional/nullable so older
+    series still parse.
+    """
 
     area_id: str
     scenario_id: str
     points: list[SeriesPoint] = field(default_factory=list)
+    baseline_km2: Optional[float] = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "area_id": self.area_id,
             "scenario_id": self.scenario_id,
+            "baseline_km2": self.baseline_km2,
             "points": [p.to_dict() for p in self.points],
         }
 
@@ -517,6 +591,9 @@ class LandAreaSeries:
             area_id=d["area_id"],
             scenario_id=d["scenario_id"],
             points=[SeriesPoint.from_dict(p) for p in d["points"]],
+            baseline_km2=(
+                None if d.get("baseline_km2") is None else float(d["baseline_km2"])
+            ),
         )
 
 

@@ -53,7 +53,7 @@ import numpy as np
 import rasterio
 
 from . import dem as dem_rules
-from .inundation import estimate_inundation
+from .inundation import estimate_inundation, round1
 from .models import (
     ANALYSIS_YEARS,
     OBSERVED_YEARS,
@@ -271,6 +271,67 @@ def load_area_grid(
     )
 
 
+# =====================================================================
+# HEADLINE METRIC — "newly-inundated land relative to the present-day baseline"
+# ---------------------------------------------------------------------
+# The research question is "how much land does the rising sea NEWLY cover?".
+# The absolute connected figure counts the open sea inside the map window, so
+# on its own it is large and confusing. The number that actually answers the
+# question is the INCREASE over the present-day baseline:
+#
+#     newly_inundated_km2 = connected_inundation(year)
+#                           - connected_inundation(present_baseline)
+#
+# where the present baseline is the present-day MHHW inundation for the area
+# (the observed-year value, sea_level_component = 0.0). For the observed years
+# (2021, 2026) the delta is 0.0 by definition — they ARE the baseline.
+#
+# Because both terms are already rounded to one decimal and share the same DEM,
+# their difference is essentially exact. We still round the difference to one
+# decimal and clamp away tiny negative rounding noise, but we deliberately do
+# NOT hide a genuinely negative value: if one ever arises we keep it and log a
+# warning so it is visible rather than silently zeroed.
+# =====================================================================
+
+# Anything within +/- this many km^2 of zero is treated as rounding noise and
+# snapped to exactly 0.0. round1() rounds to one decimal, so its worst-case
+# rounding error is 0.05 km^2; we use that as the noise band.
+_DELTA_NOISE_KM2 = 0.05
+
+
+def newly_inundated_km2(
+    year_connected_km2: float,
+    baseline_connected_km2: float,
+    *,
+    area_id: str = "",
+    context: str = "",
+) -> float:
+    """Return the newly-inundated land area (km^2) versus the present baseline.
+
+    ``newly = round1(year_connected - baseline_connected)`` with two rules:
+
+    * Tiny **negative rounding noise** (within +/- ``_DELTA_NOISE_KM2``) is
+      snapped to exactly ``0.0`` — a rising sea cannot un-flood land, so a value
+      like ``-0.0`` is just floating-point/rounding dust.
+    * A **genuinely negative** delta (more negative than the noise band) is
+      KEPT as-is and logged as a warning, so a real anomaly (e.g. a bad input)
+      is surfaced rather than hidden behind a clamp.
+    """
+    delta = round1(year_connected_km2 - baseline_connected_km2)
+    if delta < 0.0:
+        if delta >= -_DELTA_NOISE_KM2:
+            # Within one rounding step of zero -> rounding noise, snap to 0.0.
+            return 0.0
+        # A real negative delta: keep it, but make it visible in the logs.
+        logger.warning(
+            "negative newly_inundated_km2 (%.1f) for %s %s: "
+            "year_connected=%.1f baseline=%.1f (kept, not clamped)",
+            delta, area_id, context, year_connected_km2, baseline_connected_km2,
+        )
+    # Normalize a possible -0.0 to 0.0 for clean JSON output.
+    return delta + 0.0
+
+
 # ---------------------------------------------------------------------------
 # Compute one InundationEstimate
 # ---------------------------------------------------------------------------
@@ -306,6 +367,7 @@ def compute_estimate(
     scenario_id: Optional[str],
     sea_level_component_m: float,
     projection_ci_m: float,
+    baseline_connected_km2: Optional[float] = None,
 ) -> InundationEstimate:
     """Compute one connected InundationEstimate (+ bathtub + uncertainty).
 
@@ -323,6 +385,24 @@ def compute_estimate(
     * Projection years (2030/2040/2050): ``sea_level_component_m`` is the real
       AR6 median regional RSLR for the area/scenario/year (already includes
       vertical land motion).
+
+    HEADLINE DELTA (``newly_inundated_km2``).
+    The absolute ``value_km2`` counts the open sea inside the map window, so the
+    number that answers the research question is the increase over the
+    present-day baseline (``value_km2 - baseline_connected_km2``):
+
+    * Observed years ARE the baseline, so their delta is exactly ``0.0`` and
+      ``baseline_km2`` is the observed connected value itself. ``baseline_connected_km2``
+      is ignored for observed years.
+    * Projection years require ``baseline_connected_km2`` (the present-day
+      connected inundation for this area). The delta's low/high bounds are
+      driven by the PROJECTION confidence interval ONLY, not the DEM RMSE:
+      the DEM vertical error is common-mode between the year and the baseline
+      (same DEM) and cancels in the difference. We therefore perturb ONLY the
+      year's water level by +/- ``projection_ci_m`` and difference against the
+      fixed baseline. When ``projection_ci_m == 0`` (the current AR6
+      median-only case) the delta uncertainty collapses to the point value —
+      a documented limitation (see docs/estimates-build.md).
     """
     # Canonical Year_Water_Level (for the reproducibility record). This is the
     # single value the design says drives both the map and the estimate.
@@ -369,6 +449,58 @@ def compute_estimate(
         connectivity="connected",
     )
 
+    # --- Headline delta: newly-inundated land vs the present-day baseline ----
+    if year in OBSERVED_YEARS:
+        # The observed year IS the present-day baseline, so nothing is "newly"
+        # inundated relative to it. The baseline reference is this record's own
+        # connected value.
+        baseline_km2 = connected
+        newly = 0.0
+        newly_unc = Uncertainty(low_km2=0.0, high_km2=0.0)
+    else:
+        # Projection year: the baseline must have been computed already.
+        baseline_km2 = (
+            connected if baseline_connected_km2 is None else baseline_connected_km2
+        )
+        newly = newly_inundated_km2(
+            connected, baseline_km2, area_id=area.id, context=f"{scenario_id}/{year}"
+        )
+        # Delta uncertainty from the PROJECTION CI only (DEM error cancels).
+        if projection_ci_m > 0.0:
+            # Re-run the monotone connected estimate with ONLY the year's water
+            # level perturbed by +/- the projection CI; the baseline is fixed
+            # (it is a present-day observation, not a projection).
+            year_low = estimate_inundation(
+                grid.reconciled_dem,
+                grid.region_mask,
+                grid.ocean_seed_mask,
+                threshold - projection_ci_m,
+                grid.cell_area_km2,
+                connectivity="connected",
+            )
+            year_high = estimate_inundation(
+                grid.reconciled_dem,
+                grid.region_mask,
+                grid.ocean_seed_mask,
+                threshold + projection_ci_m,
+                grid.cell_area_km2,
+                connectivity="connected",
+            )
+            newly_unc = Uncertainty(
+                low_km2=newly_inundated_km2(
+                    year_low, baseline_km2, area_id=area.id,
+                    context=f"{scenario_id}/{year} low",
+                ),
+                high_km2=newly_inundated_km2(
+                    year_high, baseline_km2, area_id=area.id,
+                    context=f"{scenario_id}/{year} high",
+                ),
+            )
+        else:
+            # projection_ci == 0 (current AR6 median-only case): the delta
+            # uncertainty collapses to the point value. Documented limitation.
+            newly_unc = Uncertainty(low_km2=newly, high_km2=newly)
+
     inputs = _inputs_record(
         area,
         grid.mhhw_baseline_m,
@@ -388,6 +520,9 @@ def compute_estimate(
         inputs=inputs,
         bathtub_km2=bathtub,
         missing_input=None,
+        newly_inundated_km2=newly,
+        newly_inundated_uncertainty=newly_unc,
+        baseline_km2=baseline_km2,
     )
 
 
@@ -584,6 +719,11 @@ def build(
 
         # Observed-year estimates are scenario-independent: compute each once.
         observed_estimates: dict[int, InundationEstimate] = {}
+        # The present-day connected inundation that every projection year's
+        # "newly-inundated" delta is measured against. Both observed years use
+        # sea_level_component = 0, so they share the same value; we take the
+        # first observed year as the canonical baseline.
+        baseline_connected_km2: Optional[float] = None
         if grid is not None:
             for year in OBSERVED_YEARS:
                 observed_estimates[year] = compute_estimate(
@@ -594,6 +734,7 @@ def build(
                     sea_level_component_m=OBSERVED_SEA_LEVEL_COMPONENT_M,
                     projection_ci_m=0.0,  # observed years have no projection CI
                 )
+            baseline_connected_km2 = observed_estimates[OBSERVED_YEARS[0]].value_km2
 
         for scen in scenario_ids:
             for year in ANALYSIS_YEARS:
@@ -619,7 +760,13 @@ def build(
                                 else 0.0
                             )
                             est = compute_estimate(
-                                area, grid, year, scen, rslr, projection_ci_m=ci
+                                area,
+                                grid,
+                                year,
+                                scen,
+                                rslr,
+                                projection_ci_m=ci,
+                                baseline_connected_km2=baseline_connected_km2,
                             )
 
                 estimates[area.id][scen][str(year)] = est.to_dict()
@@ -629,20 +776,37 @@ def build(
                 else:
                     n_missing += 1
 
-            # Assemble this scenario's five-year LandAreaSeries.
+            # Assemble this scenario's five-year LandAreaSeries. Each point
+            # carries both the absolute value and the headline "newly-inundated
+            # relative to the present-day baseline" delta (+ its uncertainty).
             points: list[SeriesPoint] = []
+            series_baseline_km2: Optional[float] = None
             for year in ANALYSIS_YEARS:
                 rec = estimates[area.id][scen][str(year)]
+                # The baseline is the same across every point/year; capture it
+                # once for the series-level "today" reference.
+                if rec.get("baseline_km2") is not None:
+                    series_baseline_km2 = rec["baseline_km2"]
+                newly_unc_dict = rec.get("newly_inundated_uncertainty")
                 points.append(
                     SeriesPoint(
                         year=year,
                         kind=year_kind(year),
                         value_km2=rec["value_km2"],
                         uncertainty=Uncertainty.from_dict(rec["uncertainty"]),
+                        newly_inundated_km2=rec.get("newly_inundated_km2"),
+                        newly_inundated_uncertainty=(
+                            None
+                            if newly_unc_dict is None
+                            else Uncertainty.from_dict(newly_unc_dict)
+                        ),
                     )
                 )
             series[area.id][scen] = LandAreaSeries(
-                area_id=area.id, scenario_id=scen, points=points
+                area_id=area.id,
+                scenario_id=scen,
+                points=points,
+                baseline_km2=series_baseline_km2,
             ).to_dict()
 
         if grid is not None and area.id not in area_notes:
@@ -704,9 +868,37 @@ def _print_summary(result: BuildResult, data_dir: Path) -> None:
                 parts.append(f"{y}={rec['value_km2']:.1f}")
         print(f"  {area_id:14s} (intermediate): " + "  ".join(parts) + " km^2")
 
+    def _delta_line(area_id: str) -> None:
+        """Print the HEADLINE newly-inundated delta across the five years."""
+        area = result.estimates.get(area_id)
+        if not area:
+            return
+        inter = area.get("intermediate", {})
+        base = None
+        parts = []
+        for y in ("2021", "2026", "2030", "2040", "2050"):
+            rec = inter.get(y)
+            if rec:
+                if base is None:
+                    base = rec.get("baseline_km2")
+                parts.append(f"{y}=+{rec.get('newly_inundated_km2', 0.0):.1f}")
+        base_str = "?" if base is None else f"{base:.1f}"
+        print(
+            f"  {area_id:14s} (intermediate): baseline={base_str} km^2  "
+            + "  ".join(parts)
+            + " km^2 newly inundated"
+        )
+
     print("\nRepresentative connected inundation (intermediate scenario):")
     for area_id in ("manila", "davao-city"):
         _line(area_id)
+
+    print(
+        "\nHEADLINE — newly-inundated land vs present-day baseline "
+        "(intermediate scenario):"
+    )
+    for area_id in ("manila", "davao-city"):
+        _delta_line(area_id)
 
     # connected-vs-bathtub for one area/year to illustrate the method difference
     man = result.estimates.get("manila", {}).get("intermediate", {}).get("2050")
@@ -772,6 +964,7 @@ __all__ = [
     "MissingInputError",
     "AreaGrid",
     "cell_area_km2",
+    "newly_inundated_km2",
     "load_area_grid",
     "compute_estimate",
     "missing_estimate",
