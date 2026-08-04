@@ -40,6 +40,8 @@ coastal-build = "coastal_estimation.build:main"
 coastal-acquire-dem = "coastal_estimation.dem_acquire:main"
 # Build observations.json from UHSLC (+ PSMSL cross-ref) (Task 10).
 coastal-observations = "coastal_estimation.observed_pipeline:main"
+# Build projections.json from IPCC AR6 regional relative sea-level projections.
+coastal-projections = "coastal_estimation.projections:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

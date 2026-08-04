@@ -14,18 +14,27 @@ where the sea-level component depends on the kind of year:
 * **Observed years (2021, 2026):** the observed tide-gauge sea level for that
   year (referenced to the same datum as MHHW).
 * **Projection years (2030, 2040, 2050):** the projected Relative Sea Level Rise
-  ``RSLR = global_SLR(year, scenario, median) + VLM(area)`` where VLM is local
-  vertical land motion (subsidence/uplift).
+  ``RSLR`` for the area/scenario/year. The **real** RSLR now comes from the IPCC
+  AR6 *regional relative* sea-level projections (see
+  :mod:`coastal_estimation.projections`). Because the AR6 regional value already
+  incorporates vertical land motion (background subsidence/uplift), it is used
+  **directly** as the RSLR component and is passed in as ``rslr_m`` — no separate
+  VLM term is added on top.
 
 All terms must be expressed in a **common vertical datum** before they are
 summed (Req 6.5).
 
-To keep this function *pure and fully testable now* — before the real tide-gauge
-and projection datasets are wired in (Tasks 9-10) — the numeric inputs are
-passed in explicitly. This module also provides clearly-labelled **provisional**
-placeholder providers (``provisional_*``) that produce monotone stand-in values;
-these are stand-ins to be replaced when the real data is loaded, NOT
-authoritative scientific figures.
+This function stays *pure and fully testable*: the numeric inputs are passed in
+explicitly. The real projected values are supplied by the real-data provider
+:func:`coastal_estimation.projections.real_projected_water_level`, which reads
+``data/projections.json`` and calls this function with ``rslr_m`` set.
+
+The ``provisional_global_slr_m`` / ``provisional_vlm_m`` helpers below are now
+**DEPRECATED** for the projected component — they are retained only so the
+existing property tests can still exercise the projected branch with monotone
+stand-ins. They are NOT authoritative scientific figures. New code should use
+the real AR6 provider instead. (``provisional_observed_sea_level_m`` is
+unrelated to this task and stays until the observed pipeline is wired in.)
 """
 
 from __future__ import annotations
@@ -46,6 +55,7 @@ def compute_year_water_level(
     mhhw_baseline_m: float,
     *,
     observed_sea_level_m: Optional[float] = None,
+    rslr_m: Optional[float] = None,
     global_slr_m: Optional[float] = None,
     vlm_m: Optional[float] = None,
     vertical_datum: str = "MHHW",
@@ -63,10 +73,18 @@ def compute_year_water_level(
     observed_sea_level_m:
         REQUIRED for observed years (2021, 2026): the observed tide-gauge sea
         level for that year, in the same datum as ``mhhw_baseline_m``.
+    rslr_m:
+        PREFERRED input for projection years (2030, 2040, 2050): the single
+        Relative Sea Level Rise value (meters) for the area/scenario/year. This
+        is the real IPCC AR6 *regional relative* sea-level rise, which already
+        includes vertical land motion, so it is used directly as the sea-level
+        component. When given, it takes precedence over ``global_slr_m``/
+        ``vlm_m``.
     global_slr_m, vlm_m:
-        REQUIRED for projection years (2030, 2040, 2050): the median global sea
-        level rise and the local vertical land motion. Their sum is the
-        Relative Sea Level Rise (RSLR) component.
+        DEPRECATED provisional path for projection years: the (placeholder)
+        global sea level rise and local vertical land motion whose sum is the
+        RSLR component. Used only when ``rslr_m`` is not supplied (e.g. legacy
+        property tests). Prefer ``rslr_m`` with the real AR6 values.
     vertical_datum:
         Name of the common vertical datum all terms are expressed in.
 
@@ -91,12 +109,18 @@ def compute_year_water_level(
         component = observed_sea_level_m
         effective_scenario: Optional[str] = None  # observed years are scenario-free
     else:  # projected
-        if global_slr_m is None or vlm_m is None:
+        if rslr_m is not None:
+            # PREFERRED: the real IPCC AR6 regional relative sea-level rise,
+            # which already incorporates vertical land motion. Use it directly.
+            component = rslr_m
+        elif global_slr_m is not None and vlm_m is not None:
+            # DEPRECATED provisional path: RSLR = global rise + local land motion.
+            component = global_slr_m + vlm_m
+        else:
             raise ValueError(
-                f"global_slr_m and vlm_m are required for projection year {year}"
+                f"rslr_m (preferred) or global_slr_m + vlm_m (deprecated) are "
+                f"required for projection year {year}"
             )
-        # Relative sea level rise = global rise + local land motion.
-        component = global_slr_m + vlm_m
         effective_scenario = scenario_id
 
     water_level_m = mhhw_baseline_m + component
@@ -124,12 +148,18 @@ def map_water_level_offset_m(wl: YearWaterLevel) -> float:
 
 
 # ---------------------------------------------------------------------------
-# PROVISIONAL placeholder providers (stand-ins until real data is wired in)
+# DEPRECATED provisional placeholder providers.
 #
-# These are NOT authoritative scientific figures. They exist so the pure
-# functions above and their properties are testable now. They are deliberately
-# monotone so they satisfy the design's ordering property (Property 2), and they
-# will be replaced by the real UHSLC/projection pipelines in Tasks 9-10.
+# The projected helpers (``provisional_global_slr_m`` and ``provisional_vlm_m``)
+# are RETIRED: the real projected RSLR now comes from the IPCC AR6 regional
+# relative sea-level projections via
+# :func:`coastal_estimation.projections.real_projected_water_level`. They are
+# kept ONLY so the legacy property tests can still exercise the projected branch
+# with monotone stand-ins; they are NOT authoritative scientific figures and
+# must not be used in the real build.
+#
+# ``provisional_observed_sea_level_m`` is unrelated to this change and remains a
+# stand-in for the observed branch until the observed pipeline is wired in.
 # ---------------------------------------------------------------------------
 
 # AR6 central global-mean-SLR-by-2100 anchors (meters, vs 1995-2014). Used only
@@ -141,12 +171,14 @@ _PROVISIONAL_TARGET_YEAR = 2100
 
 
 def provisional_global_slr_m(year: int, scenario_id: str) -> float:
-    """PROVISIONAL median global SLR (m) for a projection year and scenario.
+    """DEPRECATED provisional median global SLR (m) for a projection year.
 
-    Linearly interpolates from 0 m at 2020 to the AR6 central anchor at 2100.
-    This is monotone non-decreasing in ``year`` (for year >= 2020) and monotone
-    in scenario severity (low <= intermediate <= high), matching Property 2.
-    Placeholder only.
+    Retired in favour of the real IPCC AR6 regional RSLR
+    (:func:`coastal_estimation.projections.real_projected_water_level`). Kept
+    only for the legacy property tests. Linearly interpolates from 0 m at 2020
+    to the AR6 central anchor at 2100; monotone non-decreasing in ``year`` and
+    in scenario severity so it satisfies Property 2. Placeholder only — NOT an
+    authoritative scientific figure.
     """
     if scenario_id not in _PROVISIONAL_SLR_2100_ANCHOR_M:
         raise ValueError(f"unknown scenario_id: {scenario_id!r}")
@@ -157,11 +189,13 @@ def provisional_global_slr_m(year: int, scenario_id: str) -> float:
 
 
 def provisional_vlm_m(area_id: str, year: int, rate_m_per_yr: float = 0.005) -> float:
-    """PROVISIONAL cumulative vertical land motion (m) as subsidence since 2020.
+    """DEPRECATED provisional cumulative vertical land motion (m) since 2020.
 
-    Defaults to a gentle 5 mm/yr subsidence (positive = rising relative sea
-    level). Constant per area and monotone in year, so it does not disturb the
-    ordering property. Placeholder only — real per-area VLM comes later.
+    Retired for the projected component: the real IPCC AR6 regional relative
+    sea-level rise already incorporates vertical land motion, so no separate VLM
+    term is added (see :mod:`coastal_estimation.projections`). Kept only for the
+    legacy property tests. Defaults to a gentle 5 mm/yr subsidence (positive =
+    rising relative sea level); monotone in year. Placeholder only.
     """
     return rate_m_per_yr * max(0, year - _PROVISIONAL_BASELINE_YEAR)
 

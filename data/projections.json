@@ -1,0 +1,2004 @@
+{
+  "_meta": {
+    "dataset": "IPCC AR6 Sea Level Projections (Garner et al., 2021)",
+    "dataset_version": "20210809",
+    "doi": "10.5281/zenodo.5914709",
+    "doi_url": "https://doi.org/10.5281/zenodo.5914709",
+    "access_tool": "NASA Sea Level Change portal \u2014 IPCC AR6 Sea Level Projection Tool",
+    "access_tool_url": "https://sealevel.nasa.gov/ipcc-ar6-sea-level-projection-tool",
+    "endpoint": "https://sealevel.nasa.gov/projection-passthru",
+    "license": "CC-BY-4.0",
+    "process": "total",
+    "confidence": "medium",
+    "quantile": 0.5,
+    "baseline": "1995-2014",
+    "units": "m",
+    "grid_resolution_deg": 1.0,
+    "scenario_to_ssp": {
+      "low": "ssp126",
+      "intermediate": "ssp245",
+      "high": "ssp585"
+    },
+    "value_meaning": "AR6 regional TOTAL relative sea-level change (median). Already includes the AR6 background / vertical-land-motion term, so it is the RSLR component directly (do not add VLM on top).",
+    "known_limitation": "AR6 regional projections can underestimate strong local anthropogenic subsidence (e.g. groundwater-extraction subsidence in Metro Manila); relative rise for such areas may be conservative.",
+    "monotonicity_note": "Median RSLR is strictly non-decreasing across years (2030<=2040<=2050) for every area/scenario. Across scenario severity it is ordered low<=intermediate<=high at 2040 and 2050; a few areas show a sub-centimetre inversion at 2030 only, because the SSP pathways have barely diverged that early. These are real AR6 values (not a bug) and are listed under 'near_term_scenario_ties'; they are left unmodified rather than fabricated.",
+    "near_term_scenario_ties": [
+      {
+        "area_id": "manila",
+        "note": "monotonicity check: year 2030: 0.218 -> 0.216 decreases across scenarios"
+      },
+      {
+        "area_id": "cebu-city",
+        "note": "monotonicity check: year 2030: 0.094 -> 0.092 decreases across scenarios"
+      },
+      {
+        "area_id": "tacloban-city",
+        "note": "monotonicity check: year 2030: 0.094 -> 0.092 decreases across scenarios"
+      },
+      {
+        "area_id": "surigao-city",
+        "note": "monotonicity check: year 2030: 0.086 -> 0.084 decreases across scenarios"
+      }
+    ]
+  },
+  "davao-city": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.098,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 126.5
+      },
+      "2040": {
+        "rslr_m": 0.143,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 126.5
+      },
+      "2050": {
+        "rslr_m": 0.204,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 126.5
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.099,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 126.5
+      },
+      "2040": {
+        "rslr_m": 0.15,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 126.5
+      },
+      "2050": {
+        "rslr_m": 0.22,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 126.5
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.106,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 126.5
+      },
+      "2040": {
+        "rslr_m": 0.17,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 126.5
+      },
+      "2050": {
+        "rslr_m": 0.246,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 126.5
+      }
+    }
+  },
+  "digos-city": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.098,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 110.1
+      },
+      "2040": {
+        "rslr_m": 0.143,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 110.1
+      },
+      "2050": {
+        "rslr_m": 0.204,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 110.1
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.099,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 110.1
+      },
+      "2040": {
+        "rslr_m": 0.15,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 110.1
+      },
+      "2050": {
+        "rslr_m": 0.22,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 110.1
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.106,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 110.1
+      },
+      "2040": {
+        "rslr_m": 0.17,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 110.1
+      },
+      "2050": {
+        "rslr_m": 0.246,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 110.1
+      }
+    }
+  },
+  "panabo-city": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.099,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 149.7
+      },
+      "2040": {
+        "rslr_m": 0.144,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 149.7
+      },
+      "2050": {
+        "rslr_m": 0.205,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 149.7
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.099,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 149.7
+      },
+      "2040": {
+        "rslr_m": 0.15,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 149.7
+      },
+      "2050": {
+        "rslr_m": 0.22,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 149.7
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.106,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 149.7
+      },
+      "2040": {
+        "rslr_m": 0.171,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 149.7
+      },
+      "2050": {
+        "rslr_m": 0.248,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 149.7
+      }
+    }
+  },
+  "tagum-city": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.099,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 140.5
+      },
+      "2040": {
+        "rslr_m": 0.144,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 140.5
+      },
+      "2050": {
+        "rslr_m": 0.205,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 140.5
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.099,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 140.5
+      },
+      "2040": {
+        "rslr_m": 0.15,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 140.5
+      },
+      "2050": {
+        "rslr_m": 0.22,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 140.5
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.106,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 140.5
+      },
+      "2040": {
+        "rslr_m": 0.171,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 140.5
+      },
+      "2050": {
+        "rslr_m": 0.248,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 140.5
+      }
+    }
+  },
+  "island-garden-city-of-samal": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.098,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 123.7
+      },
+      "2040": {
+        "rslr_m": 0.143,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 123.7
+      },
+      "2050": {
+        "rslr_m": 0.204,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 123.7
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.099,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 123.7
+      },
+      "2040": {
+        "rslr_m": 0.15,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 123.7
+      },
+      "2050": {
+        "rslr_m": 0.22,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 123.7
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.106,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 123.7
+      },
+      "2040": {
+        "rslr_m": 0.17,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 123.7
+      },
+      "2050": {
+        "rslr_m": 0.246,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 123.7
+      }
+    }
+  },
+  "mati-city": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.099,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 86.3
+      },
+      "2040": {
+        "rslr_m": 0.144,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 86.3
+      },
+      "2050": {
+        "rslr_m": 0.205,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 86.3
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.099,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 86.3
+      },
+      "2040": {
+        "rslr_m": 0.15,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 86.3
+      },
+      "2050": {
+        "rslr_m": 0.22,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 86.3
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.106,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 86.3
+      },
+      "2040": {
+        "rslr_m": 0.171,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 86.3
+      },
+      "2050": {
+        "rslr_m": 0.248,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 127
+        },
+        "distance_km": 86.3
+      }
+    }
+  },
+  "malita": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.098,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 62.7
+      },
+      "2040": {
+        "rslr_m": 0.143,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 62.7
+      },
+      "2050": {
+        "rslr_m": 0.204,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 62.7
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.099,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 62.7
+      },
+      "2040": {
+        "rslr_m": 0.15,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 62.7
+      },
+      "2050": {
+        "rslr_m": 0.22,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 62.7
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.106,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 62.7
+      },
+      "2040": {
+        "rslr_m": 0.17,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 62.7
+      },
+      "2050": {
+        "rslr_m": 0.246,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 62.7
+      }
+    }
+  },
+  "manila": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.218,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 15,
+          "lon": 122
+        },
+        "distance_km": 121.2
+      },
+      "2040": {
+        "rslr_m": 0.309,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 15,
+          "lon": 122
+        },
+        "distance_km": 121.2
+      },
+      "2050": {
+        "rslr_m": 0.416,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 15,
+          "lon": 122
+        },
+        "distance_km": 121.2
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.216,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 15,
+          "lon": 122
+        },
+        "distance_km": 121.2
+      },
+      "2040": {
+        "rslr_m": 0.315,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 15,
+          "lon": 122
+        },
+        "distance_km": 121.2
+      },
+      "2050": {
+        "rslr_m": 0.432,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 15,
+          "lon": 122
+        },
+        "distance_km": 121.2
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.224,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 15,
+          "lon": 122
+        },
+        "distance_km": 121.2
+      },
+      "2040": {
+        "rslr_m": 0.334,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 15,
+          "lon": 122
+        },
+        "distance_km": 121.2
+      },
+      "2050": {
+        "rslr_m": 0.459,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 15,
+          "lon": 122
+        },
+        "distance_km": 121.2
+      }
+    }
+  },
+  "san-fernando-city-la-union": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.182,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 17,
+          "lon": 120
+        },
+        "distance_km": 54.3
+      },
+      "2040": {
+        "rslr_m": 0.262,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 17,
+          "lon": 120
+        },
+        "distance_km": 54.3
+      },
+      "2050": {
+        "rslr_m": 0.354,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 17,
+          "lon": 120
+        },
+        "distance_km": 54.3
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.182,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 17,
+          "lon": 120
+        },
+        "distance_km": 54.3
+      },
+      "2040": {
+        "rslr_m": 0.267,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 17,
+          "lon": 120
+        },
+        "distance_km": 54.3
+      },
+      "2050": {
+        "rslr_m": 0.369,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 17,
+          "lon": 120
+        },
+        "distance_km": 54.3
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.188,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 17,
+          "lon": 120
+        },
+        "distance_km": 54.3
+      },
+      "2040": {
+        "rslr_m": 0.288,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 17,
+          "lon": 120
+        },
+        "distance_km": 54.3
+      },
+      "2050": {
+        "rslr_m": 0.398,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 17,
+          "lon": 120
+        },
+        "distance_km": 54.3
+      }
+    }
+  },
+  "currimao": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.156,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 18,
+          "lon": 120
+        },
+        "distance_km": 51.9
+      },
+      "2040": {
+        "rslr_m": 0.225,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 18,
+          "lon": 120
+        },
+        "distance_km": 51.9
+      },
+      "2050": {
+        "rslr_m": 0.308,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 18,
+          "lon": 120
+        },
+        "distance_km": 51.9
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.156,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 18,
+          "lon": 120
+        },
+        "distance_km": 51.9
+      },
+      "2040": {
+        "rslr_m": 0.23,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 18,
+          "lon": 120
+        },
+        "distance_km": 51.9
+      },
+      "2050": {
+        "rslr_m": 0.322,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 18,
+          "lon": 120
+        },
+        "distance_km": 51.9
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.162,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 18,
+          "lon": 120
+        },
+        "distance_km": 51.9
+      },
+      "2040": {
+        "rslr_m": 0.252,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 18,
+          "lon": 120
+        },
+        "distance_km": 51.9
+      },
+      "2050": {
+        "rslr_m": 0.352,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 18,
+          "lon": 120
+        },
+        "distance_km": 51.9
+      }
+    }
+  },
+  "legazpi-city": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.13,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 13,
+          "lon": 124
+        },
+        "distance_km": 32.2
+      },
+      "2040": {
+        "rslr_m": 0.188,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 13,
+          "lon": 124
+        },
+        "distance_km": 32.2
+      },
+      "2050": {
+        "rslr_m": 0.26,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 13,
+          "lon": 124
+        },
+        "distance_km": 32.2
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.13,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 13,
+          "lon": 124
+        },
+        "distance_km": 32.2
+      },
+      "2040": {
+        "rslr_m": 0.193,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 13,
+          "lon": 124
+        },
+        "distance_km": 32.2
+      },
+      "2050": {
+        "rslr_m": 0.276,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 13,
+          "lon": 124
+        },
+        "distance_km": 32.2
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.136,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 13,
+          "lon": 124
+        },
+        "distance_km": 32.2
+      },
+      "2040": {
+        "rslr_m": 0.213,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 13,
+          "lon": 124
+        },
+        "distance_km": 32.2
+      },
+      "2050": {
+        "rslr_m": 0.303,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 13,
+          "lon": 124
+        },
+        "distance_km": 32.2
+      }
+    }
+  },
+  "puerto-princesa-city": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.109,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 119
+        },
+        "distance_km": 40.6
+      },
+      "2040": {
+        "rslr_m": 0.158,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 119
+        },
+        "distance_km": 40.6
+      },
+      "2050": {
+        "rslr_m": 0.224,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 119
+        },
+        "distance_km": 40.6
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.11,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 119
+        },
+        "distance_km": 40.6
+      },
+      "2040": {
+        "rslr_m": 0.165,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 119
+        },
+        "distance_km": 40.6
+      },
+      "2050": {
+        "rslr_m": 0.238,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 119
+        },
+        "distance_km": 40.6
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.115,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 119
+        },
+        "distance_km": 40.6
+      },
+      "2040": {
+        "rslr_m": 0.184,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 119
+        },
+        "distance_km": 40.6
+      },
+      "2050": {
+        "rslr_m": 0.266,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 119
+        },
+        "distance_km": 40.6
+      }
+    }
+  },
+  "cebu-city": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.094,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 76.4
+      },
+      "2040": {
+        "rslr_m": 0.135,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 76.4
+      },
+      "2050": {
+        "rslr_m": 0.192,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 76.4
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.092,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 76.4
+      },
+      "2040": {
+        "rslr_m": 0.14,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 76.4
+      },
+      "2050": {
+        "rslr_m": 0.208,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 76.4
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.098,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 76.4
+      },
+      "2040": {
+        "rslr_m": 0.161,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 76.4
+      },
+      "2050": {
+        "rslr_m": 0.235,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 76.4
+      }
+    }
+  },
+  "tacloban-city": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.094,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 112.3
+      },
+      "2040": {
+        "rslr_m": 0.135,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 112.3
+      },
+      "2050": {
+        "rslr_m": 0.192,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 112.3
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.092,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 112.3
+      },
+      "2040": {
+        "rslr_m": 0.14,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 112.3
+      },
+      "2050": {
+        "rslr_m": 0.208,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 112.3
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.098,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 112.3
+      },
+      "2040": {
+        "rslr_m": 0.161,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 112.3
+      },
+      "2050": {
+        "rslr_m": 0.235,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 11,
+          "lon": 124
+        },
+        "distance_km": 112.3
+      }
+    }
+  },
+  "iloilo-city": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.096,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 122
+        },
+        "distance_km": 99.7
+      },
+      "2040": {
+        "rslr_m": 0.139,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 122
+        },
+        "distance_km": 99.7
+      },
+      "2050": {
+        "rslr_m": 0.198,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 122
+        },
+        "distance_km": 99.7
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.096,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 122
+        },
+        "distance_km": 99.7
+      },
+      "2040": {
+        "rslr_m": 0.145,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 122
+        },
+        "distance_km": 99.7
+      },
+      "2050": {
+        "rslr_m": 0.212,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 122
+        },
+        "distance_km": 99.7
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.102,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 122
+        },
+        "distance_km": 99.7
+      },
+      "2040": {
+        "rslr_m": 0.166,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 122
+        },
+        "distance_km": 99.7
+      },
+      "2050": {
+        "rslr_m": 0.241,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 122
+        },
+        "distance_km": 99.7
+      }
+    }
+  },
+  "dumaguete-city": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.082,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 9,
+          "lon": 123
+        },
+        "distance_km": 48.4
+      },
+      "2040": {
+        "rslr_m": 0.121,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 9,
+          "lon": 123
+        },
+        "distance_km": 48.4
+      },
+      "2050": {
+        "rslr_m": 0.176,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 9,
+          "lon": 123
+        },
+        "distance_km": 48.4
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.083,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 9,
+          "lon": 123
+        },
+        "distance_km": 48.4
+      },
+      "2040": {
+        "rslr_m": 0.127,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 9,
+          "lon": 123
+        },
+        "distance_km": 48.4
+      },
+      "2050": {
+        "rslr_m": 0.19,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 9,
+          "lon": 123
+        },
+        "distance_km": 48.4
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.09,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 9,
+          "lon": 123
+        },
+        "distance_km": 48.4
+      },
+      "2040": {
+        "rslr_m": 0.148,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 9,
+          "lon": 123
+        },
+        "distance_km": 48.4
+      },
+      "2050": {
+        "rslr_m": 0.218,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 9,
+          "lon": 123
+        },
+        "distance_km": 48.4
+      }
+    }
+  },
+  "zamboanga-city": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.08,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 122
+        },
+        "distance_km": 12.5
+      },
+      "2040": {
+        "rslr_m": 0.117,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 122
+        },
+        "distance_km": 12.5
+      },
+      "2050": {
+        "rslr_m": 0.17,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 122
+        },
+        "distance_km": 12.5
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.08,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 122
+        },
+        "distance_km": 12.5
+      },
+      "2040": {
+        "rslr_m": 0.124,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 122
+        },
+        "distance_km": 12.5
+      },
+      "2050": {
+        "rslr_m": 0.185,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 122
+        },
+        "distance_km": 12.5
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.087,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 122
+        },
+        "distance_km": 12.5
+      },
+      "2040": {
+        "rslr_m": 0.144,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 122
+        },
+        "distance_km": 12.5
+      },
+      "2050": {
+        "rslr_m": 0.214,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 7,
+          "lon": 122
+        },
+        "distance_km": 12.5
+      }
+    }
+  },
+  "general-santos-city": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.098,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 92.6
+      },
+      "2040": {
+        "rslr_m": 0.143,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 92.6
+      },
+      "2050": {
+        "rslr_m": 0.204,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 92.6
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.099,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 92.6
+      },
+      "2040": {
+        "rslr_m": 0.15,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 92.6
+      },
+      "2050": {
+        "rslr_m": 0.22,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 92.6
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.106,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 92.6
+      },
+      "2040": {
+        "rslr_m": 0.17,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 92.6
+      },
+      "2050": {
+        "rslr_m": 0.246,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 126
+        },
+        "distance_km": 92.6
+      }
+    }
+  },
+  "surigao-city": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.086,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 125
+        },
+        "distance_km": 58.5
+      },
+      "2040": {
+        "rslr_m": 0.124,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 125
+        },
+        "distance_km": 58.5
+      },
+      "2050": {
+        "rslr_m": 0.178,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 125
+        },
+        "distance_km": 58.5
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.084,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 125
+        },
+        "distance_km": 58.5
+      },
+      "2040": {
+        "rslr_m": 0.129,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 125
+        },
+        "distance_km": 58.5
+      },
+      "2050": {
+        "rslr_m": 0.193,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 125
+        },
+        "distance_km": 58.5
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.09,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 125
+        },
+        "distance_km": 58.5
+      },
+      "2040": {
+        "rslr_m": 0.15,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 125
+        },
+        "distance_km": 58.5
+      },
+      "2050": {
+        "rslr_m": 0.221,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 10,
+          "lon": 125
+        },
+        "distance_km": 58.5
+      }
+    }
+  },
+  "jolo": {
+    "low": {
+      "2030": {
+        "rslr_m": 0.078,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 121
+        },
+        "distance_km": 5.6
+      },
+      "2040": {
+        "rslr_m": 0.114,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 121
+        },
+        "distance_km": 5.6
+      },
+      "2050": {
+        "rslr_m": 0.167,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 121
+        },
+        "distance_km": 5.6
+      }
+    },
+    "intermediate": {
+      "2030": {
+        "rslr_m": 0.078,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 121
+        },
+        "distance_km": 5.6
+      },
+      "2040": {
+        "rslr_m": 0.12,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 121
+        },
+        "distance_km": 5.6
+      },
+      "2050": {
+        "rslr_m": 0.182,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 121
+        },
+        "distance_km": 5.6
+      }
+    },
+    "high": {
+      "2030": {
+        "rslr_m": 0.085,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 121
+        },
+        "distance_km": 5.6
+      },
+      "2040": {
+        "rslr_m": 0.141,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 121
+        },
+        "distance_km": 5.6
+      },
+      "2050": {
+        "rslr_m": 0.21,
+        "quantile": 0.5,
+        "baseline": "1995-2014",
+        "source_location": {
+          "lat": 6,
+          "lon": 121
+        },
+        "distance_km": 5.6
+      }
+    }
+  }
+}

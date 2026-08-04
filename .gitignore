@@ -53,6 +53,10 @@ estimation/**/dem_cache/
 estimation/cache/
 estimation/cache/uhslc/
 estimation/cache/psmsl/
+# Cached IPCC AR6 regional relative sea-level projection responses (one tiny
+# JSON per grid cell / scenario / decade), written by
+# coastal_estimation.projections. Regenerate with `coastal-projections`.
+estimation/cache/ar6/
 estimation/**/cache/
 
 # ---------------------------------------------------------------------------
