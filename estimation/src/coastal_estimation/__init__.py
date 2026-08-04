@@ -23,6 +23,7 @@ The DEM provenance/coverage gate (Task 9) and the offline build (Task 11) are
 still stubs and are implemented by later tasks in the plan.
 """
 
+from .build import BuildResult, build
 from .dem import (
     DatumReconciliation,
     fallback_provenance,
@@ -68,6 +69,8 @@ __all__ = [
     "psmsl_crossref",
     "build_observations",
     "write_observations",
+    "build",
+    "BuildResult",
     "load_areas",
     "load_scenarios",
     "__version__",

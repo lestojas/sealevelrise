@@ -155,3 +155,29 @@ Regenerate with `python -m coastal_estimation.tidal_datum` (or
 > provenance refresh), which now emits a matching MHHW/EOT20 vertical-datum
 > note. The authoritative, durable record of the tidal-datum source, method, and
 > the MSL≈geoid assumption lives in `docs/tidal-datum-source.md`.
+
+
+
+## Inundation estimates build (`data/estimates.json`, `data/series.json`)
+
+The static `data/estimates.json` (300 records: 20 areas × 5 years × 3
+scenarios) and `data/series.json` (per-area five-year land-area series) are
+precomputed offline by `coastal_estimation.build` (`coastal-build`) from the
+cached FABDEM clips and the real sea-level inputs above (EOT20 MHHW + IPCC AR6
+RSLR). Two modeling choices are documented in full in
+`docs/estimates-build.md`:
+
+- **Observed years (2021, 2026)** use a sea-level component of **0.0 m** — the
+  observed-year maps represent **present-day MHHW inundation** and are
+  scenario-independent (`scenario_id: null`). The measured 2021→2026 change is
+  reported separately in `data/observations.json`, not as an inundation
+  difference, because it is provisional/short-window and, like the near-term
+  projections, sits at or below the FABDEM ~1.5 m vertical accuracy.
+- **Uncertainty is DEM-dominated.** The FABDEM ~1.5 m RMSE far exceeds the
+  decimetre-scale sea-level rise, so the resolvable output is the **difference
+  from the present-day baseline**, not the absolute km² (which includes open sea
+  within each map window by design). The AR6 confidence-interval term is 0 while
+  the NASA passthru endpoint exposes only the median (`height_50`).
+
+Regenerate with `python -m coastal_estimation.build` (fully offline from the
+cached clips).

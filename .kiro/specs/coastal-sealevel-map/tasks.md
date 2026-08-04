@@ -139,12 +139,14 @@ Conventions:
     - Fetch and parse 1–2 representative stations; sanity-check the PSMSL cross-reference. External-service behavior, so example-based (not property) tests.
     - _Requirements: 8.4_
 
-- [ ] 11. Offline batch build (precompute static JSON)
-  - [ ] 11.1 Implement the batch build orchestrator
+- [x] 11. Offline batch build (precompute static JSON)
+  - [x] 11.1 Implement the batch build orchestrator
     - For all 20 areas × 5 years × 3 scenarios, resolve DEM (with coverage/fallback gate), compute `Year_Water_Level`, `estimate_inundation` (connected + bathtub baseline), and `compute_uncertainty`; emit `estimates.json` with `status`, value, uncertainty, `bathtub_km2`, and the full reproducibility `inputs` record, plus finalized `areas.json` and `observations.json`.
+    - Implemented in `estimation/src/coastal_estimation/build.py` (`build()` entry point + `coastal-build` CLI). Reads the cached FABDEM clips, reconciles each DEM to the real EOT20 MHHW datum, seeds hydrologic connectivity from below-MHHW border cells, and computes the connected + bathtub estimates and DEM-RMSE-based uncertainty for every area/year/scenario. Projection years use the real IPCC AR6 median RSLR; observed years use a documented present-day (0 m) MHHW baseline and are scenario-independent (`scenario_id: null`). Emits `data/estimates.json` (300 records, keyed `area_id → scenario_id → year`) and `data/series.json` (per-area five-year `LandAreaSeries`). Missing inputs yield `status == "missing_input"` naming the input, never a fabricated value.
     - _Requirements: 5.2, 5.8, 5.9, 5.10, 6.6, 6.7, 6.8, 7.3, 12.5_
-  - [ ]* 11.2 Write a build smoke test
+  - [x]* 11.2 Write a build smoke test
     - Verify the build produces 300 estimate records with valid `status` values and that `low ≤ value ≤ high` holds for every record.
+    - `estimation/tests/test_build.py`: asserts 300 records with valid status (all `ok` with cached inputs), `low ≤ value ≤ high` for every record, connected ≤ bathtub, monotonic non-decreasing land area across projection years within each scenario, scenario-independent observed years, and a five-point series per area/scenario. Runs fully offline from the cached clips (skips if clips are absent).
     - _Requirements: 5.2, 6.6_
 
 - [ ] 12. Checkpoint — data pipeline complete
