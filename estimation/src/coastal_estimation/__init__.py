@@ -2,8 +2,44 @@
 
 This package holds the pure estimation functions (the research deliverable) and
 the offline batch build that precomputes the static JSON consumed by the
-frontend. See the module docstrings for details; most are stubs at this stage
-and are implemented by later tasks in the plan.
+frontend.
+
+The public surface implemented so far (Tasks 2-7):
+
+* :mod:`~coastal_estimation.models` - the data records and their JSON
+  (de)serialization.
+* :func:`~coastal_estimation.water_level.compute_year_water_level` - the single
+  shared water level.
+* :func:`~coastal_estimation.inundation.estimate_inundation` /
+  :func:`~coastal_estimation.inundation.bathtub_area` - the inundation core.
+* :func:`~coastal_estimation.uncertainty.compute_uncertainty` - the low/high
+  uncertainty range.
+* :func:`~coastal_estimation.observed.observed_change` - recent observed sea
+  level change.
+* :mod:`~coastal_estimation.registry` - loaders for ``areas.json`` /
+  ``scenarios.json``.
+
+The DEM provenance/coverage gate (Task 9) and the offline build (Task 11) are
+still stubs and are implemented by later tasks in the plan.
 """
 
+from .inundation import bathtub_area, estimate_inundation, round1
+from .observed import observed_change
+from .registry import load_areas, load_scenarios
+from .uncertainty import compute_uncertainty
+from .water_level import compute_year_water_level, map_water_level_offset_m
+
 __version__ = "0.1.0"
+
+__all__ = [
+    "compute_year_water_level",
+    "map_water_level_offset_m",
+    "estimate_inundation",
+    "bathtub_area",
+    "round1",
+    "compute_uncertainty",
+    "observed_change",
+    "load_areas",
+    "load_scenarios",
+    "__version__",
+]

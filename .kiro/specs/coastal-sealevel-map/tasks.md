@@ -27,88 +27,88 @@ Conventions:
     - Configure the build to emit a fully-static bundle that fetches JSON from `data/`.
     - _Requirements: 1.1 (static delivery foundation)_
 
-- [ ] 2. Core data models (Python dataclasses + TypeScript interfaces)
-  - [ ] 2.1 Implement Python dataclasses mirroring the design
+- [x] 2. Core data models (Python dataclasses + TypeScript interfaces)
+  - [x] 2.1 Implement Python dataclasses mirroring the design
     - Define `CoastalArea` (incl. `dem_provenance`), `SLR_Scenario` (incl. `scenario_info`), `AnalysisYear`, `YearWaterLevel`, `InundationEstimate` (incl. `inputs`), `LandAreaSeries`, and `ObservedSeaLevelChange`, with JSON (de)serialization.
     - _Requirements: 5.2, 6.7, 8.2, 11.1, 12.5_
-  - [ ]* 2.2 Write unit tests for Python model serialization round-trips
+  - [x]* 2.2 Write unit tests for Python model serialization round-trips
     - Verify each dataclass serializes to JSON and parses back to an equivalent object, including nested `inputs`/`dem_provenance`/`scenario_info`.
     - _Requirements: 6.7_
-  - [ ] 2.3 Implement TypeScript interfaces mirroring the models
+  - [x] 2.3 Implement TypeScript interfaces mirroring the models
     - Define matching `CoastalArea`, `SLR_Scenario`, `AnalysisYear`, `YearWaterLevel`, `InundationEstimate`, `LandAreaSeries`, `ObservedSeaLevelChange` interfaces and the `status` discriminator union (`ok | no_data | missing_input | invalid`).
     - _Requirements: 5.2, 5.8, 5.9, 5.10, 8.2, 11.1, 12.5_
-  - [ ]* 2.4 Write unit tests / type guards for TypeScript model parsing
+  - [x]* 2.4 Write unit tests / type guards for TypeScript model parsing
     - Verify runtime parse/guard functions accept valid records and reject malformed ones for each `status`.
     - _Requirements: 5.8, 5.9, 5.10_
 
-- [ ] 3. Static data registries (areas + scenarios)
-  - [ ] 3.1 Author the coastal-area registry (`areas.json`)
+- [x] 3. Static data registries (areas + scenarios)
+  - [x] 3.1 Author the coastal-area registry (`areas.json`)
     - Encode the 20 `CoastalArea` records: names/provinces, `group` (7 Davao Region, 13 Nationwide), `associated_station`, `source_type`, `center`, bounding-box `extent`, and placeholder `dem_provenance` fields (filled at build time by Task 9).
     - _Requirements: 4.1, 4.2, 8.4, 8.5, 12.2, 12.5_
-  - [ ] 3.2 Author the scenarios data (3 IPCC AR6 scenarios)
+  - [x] 3.2 Author the scenarios data (3 IPCC AR6 scenarios)
     - Encode `SLR_Scenario` records for low (SSP1-2.6), intermediate (SSP2-4.5), high (SSP5-8.5), each with `cc_pollution_setting` mapping and the factual `scenario_info` (storyline, warming-by-2100 value+range, global SLR-by-2100 value+range, AR6 source).
     - _Requirements: 7.1, 11.1, 11.3, 11.4_
-  - [ ]* 3.3 Write validation tests for the registries
+  - [x]* 3.3 Write validation tests for the registries
     - Assert exactly 20 areas with correct grouping, exactly 3 scenarios, and that scenario global-SLR-by-2100 is ordered low ≤ intermediate ≤ high (0.44 ≤ 0.56 ≤ 0.77 m).
     - _Requirements: 4.1, 4.2, 11.4_
 
-- [ ] 4. Year_Water_Level model
-  - [ ] 4.1 Implement `compute_year_water_level`
+- [x] 4. Year_Water_Level model
+  - [x] 4.1 Implement `compute_year_water_level`
     - Compute `WL = MHHW_baseline + sea_level_component`, where the component is observed tide-gauge sea level for Observed_Years (2021, 2026) or projected `RSLR = global_SLR(year, scenario, median) + VLM(area)` for Projection_Years (2030, 2040, 2050); reconcile all terms to a common Vertical_Datum; return a `YearWaterLevel`.
     - _Requirements: 2.3, 2.5, 6.2, 6.5_
-  - [ ]* 4.2 Write property test — Property 2 (Year_Water_Level ordering)
+  - [x]* 4.2 Write property test — Property 2 (Year_Water_Level ordering)
     - **Property 2: Year_Water_Level ordering across projection years and scenarios** — WL non-decreasing across 2030 ≤ 2040 ≤ 2050 (fixed scenario) and low ≤ intermediate ≤ high (fixed year).
     - **Validates: Requirements 5.3, 7.1, 7.2, 6.2, 11.4**
-  - [ ]* 4.3 Write property test — Property 5 (composition & datum consistency)
+  - [x]* 4.3 Write property test — Property 5 (composition & datum consistency)
     - **Property 5: Year_Water_Level composition and datum consistency** — WL equals MHHW + component in one datum, and the WL used to configure the map equals the WL used by the internal estimation for the same selection.
     - **Validates: Requirements 6.2, 6.5, 2.3, 2.8**
-  - [ ]* 4.4 Write example unit tests for WL composition
+  - [x]* 4.4 Write example unit tests for WL composition
     - Verify the observed vs projected branch for each of the five years and each scenario against known inputs.
     - _Requirements: 2.3, 6.2_
 
-- [ ] 5. Inundation estimation core (connected flood-fill + bathtub baseline)
-  - [ ] 5.1 Implement `estimate_inundation` and `bathtub_area`
+- [x] 5. Inundation estimation core (connected flood-fill + bathtub baseline)
+  - [x] 5.1 Implement `estimate_inundation` and `bathtub_area`
     - Compute candidate cells (`dem < WL` within `region_mask`); for `connected`, seed from `ocean_seed_mask` and keep only components connected to the sea via `scipy.ndimage.label` + `binary_dilation`; for `bathtub`, count all below-WL cells; sum cell ground areas to km² and round to one decimal.
     - _Requirements: 6.1, 6.3, 6.4, 5.11, 7.3_
-  - [ ]* 5.2 Write property test — Property 1 (monotonic in water level)
+  - [x]* 5.2 Write property test — Property 1 (monotonic in water level)
     - **Property 1: Inundated area is monotonic in water level** — for `w1 ≤ w2`, area(w1) ≤ area(w2) for the same connectivity rule.
     - **Validates: Requirements 6.1, 6.4**
-  - [ ]* 5.3 Write property test — Property 3 (connected ≤ bathtub)
+  - [x]* 5.3 Write property test — Property 3 (connected ≤ bathtub)
     - **Property 3: Hydrologically-connected area never exceeds bathtub area** — connected area ≤ bathtub area for identical inputs.
     - **Validates: Requirements 6.3, 7.3**
-  - [ ]* 5.4 Write property test — Property 4 (non-negative and bounded)
+  - [x]* 5.4 Write property test — Property 4 (non-negative and bounded)
     - **Property 4: Area is non-negative and bounded by the region's total area** — `0.0 ≤ area ≤ total_region_area`.
     - **Validates: Requirements 5.2, 6.4**
-  - [ ]* 5.5 Write property test — Property 6 (determinism / reproducibility)
+  - [x]* 5.5 Write property test — Property 6 (determinism / reproducibility)
     - **Property 6: Determinism / reproducibility** — identical inputs yield identical outputs; the recorded `inputs` record reproduces the value.
     - **Validates: Requirements 6.7**
-  - [ ]* 5.6 Write property test — Property 7 (one-decimal rounding)
+  - [x]* 5.6 Write property test — Property 7 (one-decimal rounding)
     - **Property 7: One-decimal rounding** — displayed/recorded value is `a` rounded to one decimal; `|displayed - a| ≤ 0.05`.
     - **Validates: Requirements 5.11**
-  - [ ]* 5.7 Write example unit tests for the estimation method
+  - [x]* 5.7 Write example unit tests for the estimation method
     - Small hand-built DEMs with known answers (e.g., a 3×3 grid with one isolated pit) verifying connected vs bathtub counts and rounding boundaries (12.34→12.3, 12.35→12.4).
     - _Requirements: 6.3, 6.4, 5.11_
 
-- [ ] 6. Uncertainty range
-  - [ ] 6.1 Implement `compute_uncertainty`
+- [x] 6. Uncertainty range
+  - [x] 6.1 Implement `compute_uncertainty`
     - Compute `delta = dem_rmse + projection_ci` (CI = 0 for observed years) and return `(low, high)` by re-running `estimate_inundation` at `WL - delta` and `WL + delta`.
     - _Requirements: 6.6_
-  - [ ]* 6.2 Write property test — Property 8 (uncertainty brackets estimate)
+  - [x]* 6.2 Write property test — Property 8 (uncertainty brackets estimate)
     - **Property 8: Uncertainty range brackets the point estimate** — `0.0 ≤ low ≤ point_estimate ≤ high` for non-negative `dem_rmse` and `projection_ci`.
     - **Validates: Requirements 6.6**
 
-- [ ] 7. Observed sea level change function
-  - [ ] 7.1 Implement `observed_change`
+- [x] 7. Observed sea level change function
+  - [x] 7.1 Implement `observed_change`
     - Compute `change_mm = level(2026) - level(2021)` and `rate_mm_per_yr = change_mm / 5`; build an `ObservedSeaLevelChange` with `reference_period` {2021, 2026} and `source_type`/`reduced_accuracy` fields.
     - _Requirements: 8.1, 8.2, 8.6_
-  - [ ]* 7.2 Write property test — Property 9 (change & rate consistency)
+  - [x]* 7.2 Write property test — Property 9 (change & rate consistency)
     - **Property 9: Observed change and rate consistency** — `change_mm == level(2026) - level(2021)` and `rate_mm_per_yr == change_mm / 5`.
     - **Validates: Requirements 8.2, 8.6**
-  - [ ]* 7.3 Write example unit tests for observed change
+  - [x]* 7.3 Write example unit tests for observed change
     - Verify known 2021/2026 levels, proxy/fallback flagging (`reduced_accuracy`), and the `unavailable` status path.
     - _Requirements: 8.5, 8.7, 8.8_
 
-- [ ] 8. Checkpoint — research core complete
+- [x] 8. Checkpoint — research core complete
   - Ensure all property and unit tests for the estimation core (Properties 1–9, WL model, uncertainty, observed change) pass; ask the user if questions arise.
 
 - [ ] 9. FABDEM acquisition, coverage check, and DEM provenance gate
