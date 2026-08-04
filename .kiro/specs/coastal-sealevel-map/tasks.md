@@ -13,16 +13,16 @@ Conventions:
 
 ## Tasks
 
-- [ ] 1. Project scaffolding and tooling
-  - [ ] 1.1 Create the repository structure
+- [x] 1. Project scaffolding and tooling
+  - [x] 1.1 Create the repository structure
     - Create a top-level layout: `estimation/` (Python package + offline build), `frontend/` (React app), and a shared `data/` output directory for the precomputed JSON that the frontend consumes.
     - Add a root README stub and a `.gitignore` covering Python, Node, and large DEM downloads.
     - _Requirements: 6.7 (reproducible layout foundation)_
-  - [ ] 1.2 Set up the Python estimation package and tooling
+  - [x] 1.2 Set up the Python estimation package and tooling
     - Initialize the `estimation` package with dependencies NumPy, rasterio, SciPy, pyproj, and configure `pytest` + `Hypothesis` (min 100 iterations profile).
     - Add a package entry point / module structure for the pure estimation functions and the offline build.
     - _Requirements: 6.1, 6.7_
-  - [ ] 1.3 Set up the React + TypeScript + Vite frontend and tooling
+  - [x] 1.3 Set up the React + TypeScript + Vite frontend and tooling
     - Scaffold a lightweight Vite + React + TypeScript app; add Recharts (charts), and configure Vitest + Testing Library + fast-check.
     - Configure the build to emit a fully-static bundle that fetches JSON from `data/`.
     - _Requirements: 1.1 (static delivery foundation)_
