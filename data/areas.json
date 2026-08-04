@@ -1,0 +1,382 @@
+[
+  {
+    "id": "davao-city",
+    "name": "Davao City",
+    "province": "Davao del Sur",
+    "group": "Davao Region",
+    "associated_station": "Davao",
+    "source_type": "local",
+    "center": { "lat": 7.07, "lon": 125.61 },
+    "extent": { "min_lat": 6.87, "min_lon": 125.41, "max_lat": 7.27, "max_lon": 125.81 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "digos-city",
+    "name": "Digos City",
+    "province": "Davao del Sur",
+    "group": "Davao Region",
+    "associated_station": "Davao",
+    "source_type": "regional_proxy",
+    "center": { "lat": 6.75, "lon": 125.35 },
+    "extent": { "min_lat": 6.60, "min_lon": 125.20, "max_lat": 6.90, "max_lon": 125.50 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "panabo-city",
+    "name": "Panabo City",
+    "province": "Davao del Norte",
+    "group": "Davao Region",
+    "associated_station": "Davao",
+    "source_type": "regional_proxy",
+    "center": { "lat": 7.31, "lon": 125.68 },
+    "extent": { "min_lat": 7.19, "min_lon": 125.56, "max_lat": 7.43, "max_lon": 125.80 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "tagum-city",
+    "name": "Tagum City",
+    "province": "Davao del Norte",
+    "group": "Davao Region",
+    "associated_station": "Davao",
+    "source_type": "regional_proxy",
+    "center": { "lat": 7.45, "lon": 125.81 },
+    "extent": { "min_lat": 7.33, "min_lon": 125.69, "max_lat": 7.57, "max_lon": 125.93 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "island-garden-city-of-samal",
+    "name": "Island Garden City of Samal",
+    "province": "Davao del Norte",
+    "group": "Davao Region",
+    "associated_station": "Davao",
+    "source_type": "regional_proxy",
+    "center": { "lat": 7.08, "lon": 125.73 },
+    "extent": { "min_lat": 6.88, "min_lon": 125.53, "max_lat": 7.28, "max_lon": 125.93 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "mati-city",
+    "name": "Mati City",
+    "province": "Davao Oriental",
+    "group": "Davao Region",
+    "associated_station": "Davao",
+    "source_type": "regional_proxy",
+    "center": { "lat": 6.95, "lon": 126.22 },
+    "extent": { "min_lat": 6.75, "min_lon": 126.02, "max_lat": 7.15, "max_lon": 126.42 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "malita",
+    "name": "Malita",
+    "province": "Davao Occidental",
+    "group": "Davao Region",
+    "associated_station": "Davao",
+    "source_type": "regional_proxy",
+    "center": { "lat": 6.41, "lon": 125.61 },
+    "extent": { "min_lat": 6.23, "min_lon": 125.43, "max_lat": 6.59, "max_lon": 125.79 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "manila",
+    "name": "Manila",
+    "province": "Metro Manila",
+    "group": "Nationwide",
+    "associated_station": "Manila",
+    "source_type": "local",
+    "center": { "lat": 14.58, "lon": 120.96 },
+    "extent": { "min_lat": 14.38, "min_lon": 120.76, "max_lat": 14.78, "max_lon": 121.16 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "san-fernando-city-la-union",
+    "name": "San Fernando City",
+    "province": "La Union",
+    "group": "Nationwide",
+    "associated_station": "San Fernando, La Union",
+    "source_type": "local",
+    "center": { "lat": 16.62, "lon": 120.32 },
+    "extent": { "min_lat": 16.47, "min_lon": 120.17, "max_lat": 16.77, "max_lon": 120.47 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "currimao",
+    "name": "Currimao",
+    "province": "Ilocos Norte",
+    "group": "Nationwide",
+    "associated_station": "Currimao",
+    "source_type": "local",
+    "center": { "lat": 18.02, "lon": 120.49 },
+    "extent": { "min_lat": 17.90, "min_lon": 120.37, "max_lat": 18.14, "max_lon": 120.61 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "legazpi-city",
+    "name": "Legazpi City",
+    "province": "Albay",
+    "group": "Nationwide",
+    "associated_station": "Legaspi",
+    "source_type": "local",
+    "center": { "lat": 13.14, "lon": 123.74 },
+    "extent": { "min_lat": 12.99, "min_lon": 123.59, "max_lat": 13.29, "max_lon": 123.89 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "puerto-princesa-city",
+    "name": "Puerto Princesa City",
+    "province": "Palawan",
+    "group": "Nationwide",
+    "associated_station": "Satellite altimetry",
+    "source_type": "satellite_fallback",
+    "center": { "lat": 9.74, "lon": 118.74 },
+    "extent": { "min_lat": 9.49, "min_lon": 118.49, "max_lat": 9.99, "max_lon": 118.99 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "cebu-city",
+    "name": "Cebu City",
+    "province": "Cebu",
+    "group": "Nationwide",
+    "associated_station": "Cebu",
+    "source_type": "local",
+    "center": { "lat": 10.32, "lon": 123.90 },
+    "extent": { "min_lat": 10.12, "min_lon": 123.70, "max_lat": 10.52, "max_lon": 124.10 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "tacloban-city",
+    "name": "Tacloban City",
+    "province": "Leyte",
+    "group": "Nationwide",
+    "associated_station": "Legaspi / satellite",
+    "source_type": "regional_proxy",
+    "center": { "lat": 11.24, "lon": 125.00 },
+    "extent": { "min_lat": 11.04, "min_lon": 124.80, "max_lat": 11.44, "max_lon": 125.20 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "iloilo-city",
+    "name": "Iloilo City",
+    "province": "Iloilo",
+    "group": "Nationwide",
+    "associated_station": "Iloilo",
+    "source_type": "local",
+    "center": { "lat": 10.70, "lon": 122.57 },
+    "extent": { "min_lat": 10.52, "min_lon": 122.39, "max_lat": 10.88, "max_lon": 122.75 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "dumaguete-city",
+    "name": "Dumaguete City",
+    "province": "Negros Oriental",
+    "group": "Nationwide",
+    "associated_station": "Cebu",
+    "source_type": "regional_proxy",
+    "center": { "lat": 9.31, "lon": 123.31 },
+    "extent": { "min_lat": 9.16, "min_lon": 123.16, "max_lat": 9.46, "max_lon": 123.46 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "zamboanga-city",
+    "name": "Zamboanga City",
+    "province": "Zamboanga del Sur",
+    "group": "Nationwide",
+    "associated_station": "Zamboanga",
+    "source_type": "local",
+    "center": { "lat": 6.92, "lon": 122.08 },
+    "extent": { "min_lat": 6.70, "min_lon": 121.86, "max_lat": 7.14, "max_lon": 122.30 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "general-santos-city",
+    "name": "General Santos City",
+    "province": "South Cotabato",
+    "group": "Nationwide",
+    "associated_station": "Davao / satellite",
+    "source_type": "regional_proxy",
+    "center": { "lat": 6.11, "lon": 125.17 },
+    "extent": { "min_lat": 5.91, "min_lon": 124.97, "max_lat": 6.31, "max_lon": 125.37 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "surigao-city",
+    "name": "Surigao City",
+    "province": "Surigao del Norte",
+    "group": "Nationwide",
+    "associated_station": "Satellite altimetry",
+    "source_type": "satellite_fallback",
+    "center": { "lat": 9.79, "lon": 125.49 },
+    "extent": { "min_lat": 9.61, "min_lon": 125.31, "max_lat": 9.97, "max_lon": 125.67 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  },
+  {
+    "id": "jolo",
+    "name": "Jolo",
+    "province": "Sulu",
+    "group": "Nationwide",
+    "associated_station": "Jolo",
+    "source_type": "local",
+    "center": { "lat": 6.05, "lon": 121.00 },
+    "extent": { "min_lat": 5.90, "min_lon": 120.85, "max_lat": 6.20, "max_lon": 121.15 },
+    "dem_provenance": {
+      "primary_dem_covers": true,
+      "dem_used": "primary",
+      "dem_source": "FABDEM",
+      "dem_resolution_m": 30.0,
+      "dem_vertical_rmse_m": 1.5,
+      "comparability": "comparable",
+      "fallback_approved_by": null
+    }
+  }
+]

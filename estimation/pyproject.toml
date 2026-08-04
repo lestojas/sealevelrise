@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coastal-sealevel-estimation"
+version = "0.1.0"
+description = "Reproducible hydrologically-connected coastal inundation estimation core and offline build."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+# Core runtime dependencies for the estimation core and offline build.
+dependencies = [
+    "numpy>=1.26",     # array math for the DEM raster operations
+    "rasterio>=1.3",   # reading/clipping/reprojecting DEM GeoTIFF tiles
+    "scipy>=1.11",     # connected-components labeling for the flood-fill
+    "pyproj>=3.6",     # coordinate + vertical datum transforms
+]
+
+[project.optional-dependencies]
+# Development + testing tools. Install with:  pip install -e ".[dev]"
+dev = [
+    "pytest>=8.0",       # test runner
+    "hypothesis>=6.100", # property-based testing
+    "requests>=2.31",    # UHSLC/PSMSL fetching (added here for the later data pipeline)
+]
+# DEM acquisition tools (Task 9). Install with:  pip install -e ".[dem]"
+# Kept optional and imported lazily so the pure estimation core does not
+# require geopandas/fabdem just to run its tests.
+dem = [
+    "fabdem>=0.2",       # downloads + clips FABDEM tiles by bounding box
+    "geopandas>=0.14",   # tile-index geometry for the coverage check
+]
+# Tidal-datum tools (real MHHW from the open EOT20 model via pyTMD). Install
+# with:  pip install -e ".[tidal]"  and download the EOT20 grids (see
+# docs/tidal-datum-source.md). Kept optional + imported lazily so the pure
+# estimation core and the tidal_datums.json loader do not require pyTMD.
+tidal = [
+    "pyTMD>=3.0",        # tidal prediction from harmonic constituents
+    "h5py>=3.0",         # read EOT20 NetCDF4/HDF5 constituent grids
+    "netCDF4>=1.6",      # NetCDF backend
+    "dask>=2023.1",      # chunked extrapolation backend used by pyTMD
+]
+
+[project.scripts]
+# Entry point for the offline batch build (implemented in a later task).
+coastal-build = "coastal_estimation.build:main"
+# (Re)acquire FABDEM/GLO-30 DEMs and refresh per-area DEM provenance (Task 9).
+coastal-acquire-dem = "coastal_estimation.dem_acquire:main"
+# Build observations.json from UHSLC (+ PSMSL cross-ref) (Task 10).
+coastal-observations = "coastal_estimation.observed_pipeline:main"
+# Build projections.json from IPCC AR6 regional relative sea-level projections.
+coastal-projections = "coastal_estimation.projections:main"
+# Build tidal_datums.json: real per-area MHHW from the open EOT20 tide model.
+coastal-tidal-datums = "coastal_estimation.tidal_datum:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ---------------------------------------------------------------------------
+# pytest configuration
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra"
+markers = [
+    "network: tests that reach the live UHSLC/PSMSL services (skipped when offline).",
+]
+
+# ---------------------------------------------------------------------------
+# Hypothesis is configured via a profile registered in tests/conftest.py.
+# The "ci" profile runs a minimum of 100 iterations per property test, as
+# required by the design (each property test runs >= 100 examples).
+# ---------------------------------------------------------------------------

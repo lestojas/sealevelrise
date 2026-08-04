@@ -1,0 +1,77 @@
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------------------------------------------------------------------------
+# Node / frontend
+# ---------------------------------------------------------------------------
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tsbuildinfo
+coverage/
+
+# ---------------------------------------------------------------------------
+# Large DEM downloads and raster caches (never commit these)
+# ---------------------------------------------------------------------------
+# FABDEM / Copernicus GLO-30 tiles and any clipped rasters, plus the cached
+# FABDEM tile-index GeoJSON and the DEM acquisition report written by
+# coastal_estimation.dem_acquire (Task 9). None of these belong in version
+# control - re-run `coastal-acquire-dem` to regenerate them.
+estimation/dem_cache/
+estimation/**/dem_cache/
+*.tif
+*.tiff
+*.vrt
+*.hgt
+*.zip
+
+# Open EOT20 ocean-tide-model grids (~2 GB of NetCDF constituent files) used by
+# coastal_estimation.tidal_datum to compute real per-area MHHW. Never commit
+# these - re-download from the SEANOE DOI (10.17882/79489); see
+# docs/tidal-datum-source.md. The computed result (data/tidal_datums.json) IS
+# committed; only the raw model grids are ignored.
+estimation/tide_cache/
+estimation/**/tide_cache/
+*.nc
+
+# Cached external API responses (UHSLC / PSMSL) kept out of version control.
+# The observed-sea-level pipeline (Task 10) writes raw ERDDAP CSV responses to
+# estimation/cache/uhslc/ and the PSMSL station catalogue to
+# estimation/cache/psmsl/ so builds are reproducible without re-downloading.
+estimation/cache/
+estimation/cache/uhslc/
+estimation/cache/psmsl/
+# Cached IPCC AR6 regional relative sea-level projection responses (one tiny
+# JSON per grid cell / scenario / decade), written by
+# coastal_estimation.projections. Regenerate with `coastal-projections`.
+estimation/cache/ar6/
+estimation/**/cache/
+
+# ---------------------------------------------------------------------------
+# Editor / OS
+# ---------------------------------------------------------------------------
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
