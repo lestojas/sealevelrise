@@ -152,55 +152,70 @@ Conventions:
 - [ ] 12. Checkpoint — data pipeline complete
   - Ensure the offline build runs end-to-end and produces valid `estimates.json`, `observations.json`, and `areas.json`; ask the user if questions arise.
 
-- [ ] 13. Frontend selection state and selectors
-  - [ ] 13.1 Implement `SelectionStore`
+- [x] 13. Frontend selection state and selectors
+  - [x] 13.1 Implement `SelectionStore`
     - Single source of truth for `{ activeArea, activeYear, activeScenario }`; enforce single-active-area/year semantics and emit change events that debounce/cancel stale estimate requests.
+    - Implemented in `frontend/src/store/selectionStore.ts` (framework-agnostic class + `createDebouncer`) with React bindings in `useSelection.ts`. Single-active semantics for area/year (scalar replace, no-op on re-select); a monotonic `generation` tags in-flight requests so stale responses are discarded via `isStale()`. Scenario defaults to `intermediate`.
     - _Requirements: 3.3, 4.3, 4.4, 5.6, 10.5_
-  - [ ] 13.2 Implement `Area_Selector`
+  - [x] 13.2 Implement `Area_Selector`
     - Render the 20 areas grouped into "Davao Region" and "Nationwide" from `areas.json`; record the single active area on selection.
+    - Implemented in `frontend/src/components/AreaSelector.tsx` — accessible native `<select>` with `<optgroup>` grouping sourced from the loaded `areas.json`.
     - _Requirements: 4.1, 4.2, 4.3, 4.4_
-  - [ ] 13.3 Implement `Year_Selector`
+  - [x] 13.3 Implement `Year_Selector`
     - Offer exactly {2021, 2026, 2030, 2040, 2050}; visually distinguish Observed_Years from Projection_Years; indicate the active year and require selection before showing an estimate.
+    - Implemented in `frontend/src/components/YearSelector.tsx` — five toggle buttons with observed (green) vs projected (blue) styling, `aria-pressed` active state, and a legend.
     - _Requirements: 3.1, 3.2, 3.3, 3.4_
-  - [ ] 13.4 Implement `SLR_Selector`
+  - [x] 13.4 Implement `SLR_Selector`
     - Offer the three scenarios and set the active scenario used for estimates and the map.
+    - Implemented in `frontend/src/components/SlrSelector.tsx` — accessible radio group from `scenarios.json`.
     - _Requirements: 7.1_
-  - [ ]* 13.5 Write fast-check/Vitest tests for the store and selectors
+  - [x]* 13.5 Write fast-check/Vitest tests for the store and selectors
     - Property-style tests for single-active semantics and stale-response discarding under rapid selection changes.
+    - `frontend/src/store/selectionStore.test.ts` (fast-check: last-selection-wins for area/year; only current-generation responses applied) + `frontend/src/components/selectors.test.tsx` (grouping, five years observed/projected, three scenarios, single-active on click).
     - _Requirements: 4.3, 4.4, 5.6_
 
-- [ ] 14. Frontend Climate Central map wrapper
-  - [ ] 14.1 Implement `ClimateCentralMap` iframe wrapper
+- [x] 14. Frontend Climate Central map wrapper
+  - [x] 14.1 Implement `ClimateCentralMap` iframe wrapper
     - Build the configured embed URL (CoastalDEM, Water Level layer, storm surge excluded, median percentile, scenario mapping, WL set to `Year_Water_Level`); center/zoom to the area extent; render persistent attribution; handle 10 s load timeout, unavailable message, retry (≤3/session), and year/scenario update failure (retain previous state).
+    - Implemented in `frontend/src/components/ClimateCentralMap.tsx` with a centralized, clearly-commented best-effort URL config in `frontend/src/config/climateCentral.ts` (documented as adjustable; falls back to a coastal.climatecentral.org map centered on the area). Load timeout + retry cap are injectable props (default 10 s / 3 retries); persistent attribution rendered in the map chrome.
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 3.5, 3.6, 4.5, 4.6_
-  - [ ]* 14.2 Write integration tests for the map wrapper
+  - [x]* 14.2 Write integration tests for the map wrapper
     - Verify the configured URL contains the expected parameters and scenario mapping, centering to an area extent, and the load-timeout → unavailable → retry (≤3) flow. 1–3 representative examples.
+    - `frontend/src/components/ClimateCentralMap.test.tsx` asserts params (coastaldem, water-level, surge off, percentile 50, ssp mapping, centering `ll`) and the timeout → unavailable → retry-capped-at-3 flow with fake timers.
     - _Requirements: 1.4, 1.5, 2.1, 2.4, 2.5, 2.6_
 
-- [ ] 15. Frontend panels and integration
-  - [ ] 15.1 Implement `EstimatePanel`
+- [x] 15. Frontend panels and integration
+  - [x] 15.1 Implement `EstimatePanel`
     - Fetch the `InundationEstimate` for the active selection; show the value rounded to one decimal, its `Uncertainty_Range`, and the reproducibility inputs (DEM source/resolution, datums, scenario, connectivity rule, observed/projected flag); handle loading and the `no_data`/`missing_input`/`invalid` statuses.
+    - Implemented in `frontend/src/components/EstimatePanel.tsx`. HEADLINES `newly_inundated_km2` ("newly-inundated land vs. today") with its `baseline_km2` context; shows the absolute `value_km2` secondarily, the uncertainty range, an optional bathtub comparison, a collapsible reproducibility-inputs block, and status/loading messages.
     - _Requirements: 5.1, 5.2, 5.11, 6.7, 6.8, 9.1, 9.3_
-  - [ ] 15.2 Implement `LandAreaSeries`
+  - [x] 15.2 Implement `LandAreaSeries`
     - Render a table + Recharts chart of the estimate across all five years for the active area/scenario, visually distinguishing observed from projected points; update on area/scenario change.
+    - Implemented in `frontend/src/components/LandAreaSeries.tsx` from `series.json` — a Recharts ComposedChart charting `newly_inundated_km2` as the primary series (absolute on a secondary axis) with observed/projected point colouring, plus a matching table.
     - _Requirements: 5.3, 5.4, 5.5_
-  - [ ] 15.3 Implement `ObservedChangePanel`
+  - [x] 15.3 Implement `ObservedChangePanel`
     - Display `Observed_Sea_Level_Change` (mm), rate (mm/yr), Reference_Period, Observation_Source, and a proxy/fallback reduced-accuracy flag; present distinctly from projections; handle the `unavailable` status.
+    - Implemented in `frontend/src/components/ObservedChangePanel.tsx` from `observations.json`; styled distinctly ("measured history") and handles the `unavailable` status by naming the missing source.
     - _Requirements: 8.2, 8.3, 8.6, 8.7, 8.9_
-  - [ ] 15.4 Implement `ScenarioInfoPanel`
+  - [x] 15.4 Implement `ScenarioInfoPanel`
     - Display the active scenario's storyline, warming-by-2100 (value + likely range), global SLR-by-2100 (value + likely range), and the IPCC AR6 attribution; update when the active scenario changes.
+    - Implemented in `frontend/src/components/ScenarioInfoPanel.tsx` from `scenarios.json`.
     - _Requirements: 11.1, 11.2, 11.3, 11.4_
-  - [ ] 15.5 Implement `SelectionGuidance`
+  - [x] 15.5 Implement `SelectionGuidance`
     - Name outstanding Coastal_Area / Analysis_Year selections and update/clear the instructional text as selections change.
+    - Implemented in `frontend/src/components/SelectionGuidance.tsx`.
     - _Requirements: 10.1, 10.2, 10.3, 10.4_
-  - [ ] 15.6 Implement loading/feedback and error-handling behaviors
+  - [x] 15.6 Implement loading/feedback and error-handling behaviors
     - Loading indicator within 200 ms, disable new requests while awaiting, remove within 200 ms of success; handle estimate 10 s unavailable, 30 s timeout cancel, request failure with retry, no-data, and invalid-value suppression; discard stale responses.
+    - Implemented in the `frontend/src/store/useEstimate.ts` lifecycle hook (immediate loading, 10 s soft "unavailable", 30 s hard-cancel timeout, error+retry, status classification incl. negative/non-numeric → invalid, and monotonic-sequence stale-response discard).
     - _Requirements: 5.6, 5.7, 5.8, 5.9, 5.10, 9.1, 9.2, 9.3, 9.4, 9.5_
-  - [ ] 15.7 Wire the AppShell to the static JSON data
+  - [x] 15.7 Wire the AppShell to the static JSON data
     - Mount selectors, map, and all panels; connect them to `SelectionStore` and to fetches of `estimates.json`/`observations.json`/`areas.json`, so the full selection → map + estimate + series + observed + scenario flow works end-to-end with no orphaned components.
+    - Implemented in `frontend/src/App.tsx` (AppShell + Dashboard) with `SelectionProvider`, one-time static loads of areas/scenarios/estimates/series/observations (loading + retry), a header explaining the site, and a collapsible "about the method / limitations" note (bare-earth FABDEM, newly-inundated-vs-today metric, DEM-resolution caveat, and Climate Central / FABDEM / EOT20 / IPCC AR6 / UHSLC attribution). End-to-end flow verified by `frontend/src/App.integration.test.tsx` against the real JSON.
     - _Requirements: 1.1, 3.5, 4.5, 5.1, 5.3, 8.2, 11.2_
-  - [ ]* 15.8 Write Vitest/Testing-Library tests for panels and behaviors
+  - [x]* 15.8 Write Vitest/Testing-Library tests for panels and behaviors
     - Verify ScenarioInfoPanel rendering (storyline/warming/SLR/attribution), guidance text transitions, loading-indicator timing, and status-driven messages with mocked data.
+    - `frontend/src/components/panels.test.tsx` covers ScenarioInfoPanel, SelectionGuidance transitions, EstimatePanel status messages + headline, ObservedChangePanel ok/unavailable/reduced-accuracy, and the `useEstimate` loading→ok / null→no_data / idle lifecycle.
     - _Requirements: 9.1, 9.3, 10.1, 10.2, 10.4, 11.1, 11.3_
 
 - [ ] 16. Validation and documentation
