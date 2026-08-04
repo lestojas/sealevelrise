@@ -23,6 +23,15 @@ The DEM provenance/coverage gate (Task 9) and the offline build (Task 11) are
 still stubs and are implemented by later tasks in the plan.
 """
 
+from .dem import (
+    DatumReconciliation,
+    fallback_provenance,
+    primary_provenance,
+    provenance_is_valid,
+    provisional_datum_reconciliation,
+    reconcile_elevation,
+    resolve_provenance,
+)
 from .inundation import bathtub_area, estimate_inundation, round1
 from .observed import observed_change
 from .observed_fetch import (
@@ -41,6 +50,13 @@ __version__ = "0.1.0"
 __all__ = [
     "compute_year_water_level",
     "map_water_level_offset_m",
+    "DatumReconciliation",
+    "reconcile_elevation",
+    "provisional_datum_reconciliation",
+    "primary_provenance",
+    "fallback_provenance",
+    "resolve_provenance",
+    "provenance_is_valid",
     "estimate_inundation",
     "bathtub_area",
     "round1",

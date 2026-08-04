@@ -34,7 +34,10 @@ coverage/
 # ---------------------------------------------------------------------------
 # Large DEM downloads and raster caches (never commit these)
 # ---------------------------------------------------------------------------
-# FABDEM / Copernicus GLO-30 tiles and any clipped rasters.
+# FABDEM / Copernicus GLO-30 tiles and any clipped rasters, plus the cached
+# FABDEM tile-index GeoJSON and the DEM acquisition report written by
+# coastal_estimation.dem_acquire (Task 9). None of these belong in version
+# control - re-run `coastal-acquire-dem` to regenerate them.
 estimation/dem_cache/
 estimation/**/dem_cache/
 *.tif

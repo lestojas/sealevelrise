@@ -111,20 +111,20 @@ Conventions:
 - [x] 8. Checkpoint — research core complete
   - Ensure all property and unit tests for the estimation core (Properties 1–9, WL model, uncertainty, observed change) pass; ask the user if questions arise.
 
-- [ ] 9. FABDEM acquisition, coverage check, and DEM provenance gate
-  - [ ] 9.1 Implement vertical-datum reconciliation utility
+- [x] 9. FABDEM acquisition, coverage check, and DEM provenance gate
+  - [x] 9.1 Implement vertical-datum reconciliation utility
     - Apply the per-area geoid/ellipsoid ↔ MHHW offset (via pyproj / tidal-datum model) so DEM elevations and `Year_Water_Level` share a common Vertical_Datum; record the offset and datum name.
     - _Requirements: 6.5_
-  - [ ] 9.2 Implement FABDEM acquisition and build-time coverage check
+  - [x] 9.2 Implement FABDEM acquisition and build-time coverage check
     - Download FABDEM tiles (free academic/non-commercial) for each area extent, clip to extent, and determine + record `primary_dem_covers` per area in `areas.json`.
     - _Requirements: 12.1, 12.2_
-  - [ ] 9.3 Implement the fallback-approval gate, provenance recording, and FABDEM attribution
+  - [x] 9.3 Implement the fallback-approval gate, provenance recording, and FABDEM attribution
     - Where FABDEM coverage is inadequate, flag the area and halt its estimate until an explicit `DEM_Fallback` (Copernicus GLO-30) approval is recorded; write full provenance (`dem_used`, `dem_source`, `dem_resolution_m`, `dem_vertical_rmse_m`, `comparability`, `fallback_approved_by`) and record the FABDEM version + attribution.
     - _Requirements: 12.3, 12.4, 12.5_
-  - [ ]* 9.4 Write property test — Property 10 (Primary_DEM unless approved fallback)
+  - [x]* 9.4 Write property test — Property 10 (Primary_DEM unless approved fallback)
     - **Property 10: Primary_DEM (FABDEM) is used unless an approved fallback is recorded** — every area/estimate record satisfies exactly one of the primary (FABDEM, comparable) or approved-fallback (Copernicus GLO-30, reduced, non-null approval) provenance shapes.
     - **Validates: Requirements 12.1, 12.4, 12.5**
-  - [ ]* 9.5 Write example/smoke tests for coverage and fallback gate
+  - [x]* 9.5 Write example/smoke tests for coverage and fallback gate
     - Verify an area failing coverage produces no estimate until fallback approval is recorded, the result is marked `comparability == "reduced"`, and the FABDEM attribution/version is recorded.
     - _Requirements: 12.2, 12.3_
 

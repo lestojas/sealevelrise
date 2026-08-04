@@ -25,10 +25,21 @@ dev = [
     "hypothesis>=6.100", # property-based testing
     "requests>=2.31",    # UHSLC/PSMSL fetching (added here for the later data pipeline)
 ]
+# DEM acquisition tools (Task 9). Install with:  pip install -e ".[dem]"
+# Kept optional and imported lazily so the pure estimation core does not
+# require geopandas/fabdem just to run its tests.
+dem = [
+    "fabdem>=0.2",       # downloads + clips FABDEM tiles by bounding box
+    "geopandas>=0.14",   # tile-index geometry for the coverage check
+]
 
 [project.scripts]
 # Entry point for the offline batch build (implemented in a later task).
 coastal-build = "coastal_estimation.build:main"
+# (Re)acquire FABDEM/GLO-30 DEMs and refresh per-area DEM provenance (Task 9).
+coastal-acquire-dem = "coastal_estimation.dem_acquire:main"
+# Build observations.json from UHSLC (+ PSMSL cross-ref) (Task 10).
+coastal-observations = "coastal_estimation.observed_pipeline:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
